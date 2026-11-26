@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Case</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#4a2a1a;--muted:#8a7468;--line:#e6dacb;--blue:#c9dffa;--blue2:#9fc3e6;--beige:#eadfd3;--tan:#d2b48c;--brown:#4d2a1a;--cream:#f4ece4;--h0:#efe9df;--h1:#d6e6f8;--h2:#a9c9ec;--h3:#6ea1d6;--h4:#4d2a1a;--note:#fdf7bf;color-scheme:light}
+:root[data-t=dark]{--bg:#1e1411;--card:#2b1d17;--ink:#f3e8dc;--muted:#b09c8e;--line:#43302a;--blue:#2b3d57;--blue2:#4c6f98;--beige:#3a2a23;--tan:#6d5640;--brown:#120b09;--cream:#2b1d17;--h0:#34251f;--h1:#2f4768;--h2:#4570a1;--h3:#6ea1d6;--h4:#f3e8dc;--note:#5a5430;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]):not([data-t=dark]){--bg:#1e1411;--card:#2b1d17;--ink:#f3e8dc;--muted:#b09c8e;--line:#43302a;--blue:#2b3d57;--blue2:#4c6f98;--beige:#3a2a23;--tan:#6d5640;--brown:#120b09;--cream:#2b1d17;--h0:#34251f;--h1:#2f4768;--h2:#4570a1;--h3:#6ea1d6;--h4:#f3e8dc;--note:#5a5430;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.serif,h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+em{font-style:italic}
+h1{font-size:44px;line-height:1.05;margin:0 0 6px}h2{font-size:32px;margin:0 0 14px;text-align:center}h3{font-size:22px;margin:0 0 8px}
+header{position:sticky;top:0;z-index:5;background:var(--blue);border-bottom:1px solid var(--blue2);height:60px;display:flex;align-items:center;padding:0 24px;gap:20px}
+header .brand{font:italic 500 28px 'Cormorant Garamond',serif}
+header .sp{flex:1}header small{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{display:flex;min-height:calc(100% - 60px)}
+nav{width:210px;padding:20px 12px;border-right:1px solid var(--line);position:sticky;top:60px;align-self:flex-start;height:calc(100vh - 60px)}
+nav button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--ink);padding:10px 14px;border-radius:999px;font:500 13px Inter;cursor:pointer;text-align:left;margin-bottom:4px}
+nav button.on{background:var(--brown);color:#faf6ef}
+nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;min-width:0;padding:32px clamp(16px,4vw,48px) 60px;max-width:1100px}
+.btn{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:9px 20px;font:500 13px Inter;cursor:pointer}
+.btn.f{background:var(--brown);color:#faf6ef;border-color:var(--brown)}.btn.b{background:var(--blue);border-color:var(--blue)}
+.btn.s{padding:5px 12px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.strip{background:var(--cream);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:10px 0;margin:24px calc(-1*clamp(16px,4vw,48px));font:italic 18px 'Cormorant Garamond',serif}
+.strip span{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip span{animation:none}}
+.band{background:var(--brown);color:#faf6ef;margin:0 calc(-1*clamp(16px,4vw,48px)) 24px;padding:36px clamp(16px,4vw,48px);border-radius:0}
+.band h2{color:#faf6ef}.band .tag{color:#d9c5b4;text-align:center;display:block;margin-bottom:6px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:22px}
+.note{color:#4d2a1a;padding:18px 14px;text-align:center;border-radius:4px;box-shadow:0 6px 14px #0004}
+.note:nth-child(5n+1){background:#e3dad2;transform:rotate(-1.5deg)}.note:nth-child(5n+2){background:var(--blue);transform:rotate(1deg)}.note:nth-child(5n+3){background:var(--note);transform:rotate(-.8deg)}.note:nth-child(5n+4){background:#f3e8e2;transform:rotate(1.4deg)}.note:nth-child(5n){background:#e3dad2;transform:rotate(-1deg)}
+.note b{display:block;font:500 38px/1 'Cormorant Garamond',serif}.note span{font-size:12px}
+.folder{position:relative;margin-top:22px;border-radius:0 14px 14px 14px;padding:20px;background:var(--beige)}
+.folder:before{content:attr(data-t);position:absolute;top:-20px;left:0;height:20px;padding:3px 14px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:inherit;border-radius:12px 12px 0 0}
+.folder.t{background:var(--tan);color:#3a2012}.folder.bl{background:var(--blue)}
+:root[data-t=dark] .folder.t{color:#f3e8dc}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);gap:3px;overflow-x:auto;padding-bottom:6px}
+.hm i{width:13px;height:13px;border-radius:3px;background:var(--h0);cursor:pointer;display:block}.hm i.sel{outline:2px solid var(--ink)}
+.l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
+.bar{height:8px;background:var(--h0);border-radius:9px;overflow:hidden}.bar>div{height:100%;background:var(--brown);border-radius:9px;transition:width .4s}
+:root[data-t=dark] .bar>div{background:var(--blue2)}
+input,select,textarea{font:14px Inter;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 3px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.row .gr{flex:1 1 140px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;background:none;color:var(--ink);cursor:pointer}.chip.on{background:var(--blue);border-color:var(--blue2)}
+.wk{display:flex;gap:8px;align-items:flex-end;height:90px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--muted)}.wk b{display:block;background:var(--blue2);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{width:150px;color:var(--muted);font-weight:500}
+.fc{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:var(--blue);border-radius:20px;padding:30px;border:0;color:var(--ink);width:100%}
+.fc .w{font:500 52px 'Cormorant Garamond',serif}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);width:min(560px,94vw);max-height:90vh;padding:24px}dialog::backdrop{background:#0006}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:20}#toast.on{opacity:1}
+.stamp{display:inline-block;border:2px dashed var(--ink);padding:4px 10px;font:500 20px 'Cormorant Garamond',serif;border-radius:3px;opacity:.7}
+.mut{color:var(--muted);font-size:13px}.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+@media(max-width:800px){
+ nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;display:flex;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto;border-right:0}
+ nav button{flex-direction:column;gap:2px;font-size:10px;padding:6px 10px;width:auto;margin:0;border-radius:12px;flex:1 0 auto}
+ main{padding-bottom:100px}h1{font-size:34px}header{padding:0 16px}#toast{bottom:90px}}
+</style></head><body>
+<header><span class="brand">English Case</span><span class="sp"></span><small id="dt"></small></header>
+<div class="wrap"><nav id="nav"></nav><main id="m"></main></div>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='ecase_v1';
+const SEED=`go|идти, ехать|ɡəʊ|verb|We go to Lisbon in May.|Мы едем в Лиссабон в мае.|go-went-gone
+have|иметь|hæv|verb|I have a big idea.|У меня есть большая идея.|have-had-had
+make|делать, создавать|meɪk|verb|She makes beautiful posters.|Она делает красивые постеры.|make-made-made
+take|брать|teɪk|verb|Take a taxi to the hotel.|Возьми такси до отеля.|take-took-taken
+see|видеть|siː|verb|I see a new film today.|Сегодня я смотрю новый фильм.|see-saw-seen
+get|получать|ɡet|verb|I get emails every morning.|Я получаю письма каждое утро.|get-got-got
+buy|покупать|baɪ|verb|I want to buy a ticket.|Я хочу купить билет.|buy-bought-bought
+write|писать|raɪt|verb|He writes a diary every night.|Он пишет дневник каждый вечер.|write-wrote-written
+read|читать|riːd|verb|I read a book on the train.|Я читаю книгу в поезде.|read-read-read
+speak|говорить|spiːk|verb|Can you speak slowly?|Можете говорить медленнее?|speak-spoke-spoken
+choose|выбирать|tʃuːz|verb|Choose a colour for the logo.|Выбери цвет для логотипа.|choose-chose-chosen
+build|строить|bɪld|verb|They build a strong brand.|Они строят сильный бренд.|build-built-built
+learn|учить, учиться|lɜːn|verb|I learn ten words a week.|Я учу десять слов в неделю.|learn (regular)
+travel|путешествовать|ˈtrævl|verb|I love to travel alone.|Я люблю путешествовать одна.|travel (regular)
+design|проектировать; дизайн|dɪˈzaɪn|verb|She designs book covers.|Она делает дизайн обложек.|design (regular)
+arrive|прибывать|əˈraɪv|verb|The train arrives at six.|Поезд прибывает в шесть.|arrive (regular)
+ticket|билет|ˈtɪkɪt|noun|Where can I buy a ticket?|Где можно купить билет?|
+luggage|багаж|ˈlʌɡɪdʒ|noun|My luggage is very heavy.|Мой багаж очень тяжёлый.|
+journey|путешествие, поездка|ˈdʒɜːni|noun|It was a long journey.|Это была долгая поездка.|
+passport|паспорт|ˈpɑːspɔːt|noun|Show your passport, please.|Покажите паспорт, пожалуйста.|
+customer|клиент|ˈkʌstəmə|noun|The customer likes our offer.|Клиенту нравится наше предложение.|
+brand|бренд|brænd|noun|Our brand is simple and warm.|Наш бренд простой и тёплый.|
+market|рынок|ˈmɑːkɪt|noun|The market is changing fast.|Рынок быстро меняется.|
+meeting|встреча, совещание|ˈmiːtɪŋ|noun|The meeting starts at ten.|Встреча начинается в десять.|
+deadline|крайний срок|ˈdedlaɪn|noun|The deadline is Friday.|Дедлайн — пятница.|
+colour|цвет|ˈkʌlə|noun|Blue is my favourite colour.|Синий — мой любимый цвет.|
+style|стиль|staɪl|noun|I like her personal style.|Мне нравится её личный стиль.|
+stage|сцена|steɪdʒ|noun|The actor walks onto the stage.|Актёр выходит на сцену.|
+feeling|чувство|ˈfiːlɪŋ|noun|I have a good feeling about it.|У меня хорошее предчувствие.|
+happy|счастливый|ˈhæpi|adj|I am happy today.|Сегодня я счастлива.|
+tired|уставший|ˈtaɪəd|adj|I am tired after work.|Я устала после работы.|
+nervous|нервничающий|ˈnɜːvəs|adj|I feel nervous before speaking.|Я нервничаю перед выступлением.|
+creative|творческий|kriˈeɪtɪv|adj|She is a very creative person.|Она очень творческий человек.|
+important|важный|ɪmˈpɔːtnt|adj|English is important for me.|Английский важен для меня.|
+sometimes|иногда|ˈsʌmtaɪmz|adv|Sometimes I watch films in English.|Иногда я смотрю фильмы на английском.|
+usually|обычно|ˈjuːʒuəli|adv|I usually study in the evening.|Обычно я занимаюсь вечером.|
+already|уже|ɔːlˈredi|adv|I have already finished.|Я уже закончила.|
+look forward to|ждать с нетерпением|lʊk ˈfɔːwəd tuː|phrasal|I look forward to the trip.|Жду поездку с нетерпением.|`;
+const mkSeed=()=>SEED.split('\n').map((l,i)=>{const p=l.split('|');return{id:i+1,en:p[0],ru:p[1],ipa:p[2],pos:p[3],ex:p[4],exru:p[5],forms:p[6]||'',fav:0,seen:0,ef:2.5,iv:0,reps:0,due:'',first:''}});
+const def=()=>({name:'',start:today(),target:'2027-09-01',level:'A1–A2',goal:'B1',daily:15,npd:5,voice:'en-GB',rate:.9,theme:'auto',log:{},plan:{},words:mkSeed(),nid:100,goals:[
+{id:1,title:'Достичь уровня B1',desc:'К 1 сентября 2027',unit:'',a:'',b:'',cur:0,start:today(),dl:'2027-09-01',auto:'',subs:[['Завершить A1',0],['Завершить A2',0],['Пройти тест B1',0]],st:'on'},
+{id:2,title:'Выучить 1000 слов',desc:'',unit:'слов',a:0,b:1000,cur:0,start:today(),dl:'2027-09-01',auto:'words',subs:[],st:'on'}],ng:3});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S)S=def();
+let V='home',sel=today(),gf='on',wq='',wf='all',C=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+const IC={home:'M3 11l9-8 9 8v10H3z',goals:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',words:'M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z',cards:'M3 7h14v12H3zM7 3h14v12',tenses:'M3 5h18M3 12h18M3 19h18M9 5v14',settings:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3'};
+const NAV=[['home','Главная'],['goals','Цели'],['words','Словарь'],['cards','Карточки'],['tenses','Времена'],['settings','Настройки']];
+function go(v){V=v;render();scrollTo(0,0)}
+/* --- stats --- */
+const dayMin=d=>(S.log[d]||[]).reduce((a,e)=>a+(+e.m||0),0);
+const days=()=>Object.keys(S.log).filter(d=>dayMin(d)>0).sort();
+function streak(){let d=today();if(!dayMin(d))d=addD(d,-1);let n=0;while(dayMin(d)){n++;d=addD(d,-1)}return n}
+function longest(){let b=0,c=0,p=null;for(const d of days()){c=p&&addD(p,1)===d?c+1:1;b=Math.max(b,c);p=d}return b}
+const learned=()=>S.words.filter(w=>w.iv>=21).length;
+const hours=()=>Object.keys(S.log).reduce((a,d)=>a+dayMin(d),0)/60;
+const lessons=()=>Object.values(S.log).flat().filter(e=>e.t==='Урок').length;
+const dueWords=()=>S.words.filter(w=>w.seen&&w.due<=today());
+function addLog(t,m,n,d){d=d||today();(S.log[d]=S.log[d]||[]).push({t,m:Math.round(m),n:n||''});save()}
+function status(w){return!w.seen?'Новое':w.iv>=21?'Выучено':w.due<=today()?'Нужно повторить':w.iv>=6?'Почти знаю':'Изучаю'}
+function say(t){if(!('speechSynthesis' in window))return toast('Озвучивание недоступно в этом браузере');const u=new SpeechSynthesisUtterance(t);u.lang=S.voice;u.rate=+S.rate;speechSynthesis.cancel();speechSynthesis.speak(u)}
+/* --- views --- */
+function home(){
+ const t=today(),dm=dayMin(t),pct=Math.min(100,Math.round(dm/S.daily*100)),left=Math.ceil((pd(S.target)-pd(t))/864e5),due=dueWords().length;
+ const stats=[[streak(),'дней подряд'],[days().length,'дней занятий'],[longest(),'лучшая серия'],[Math.max(0,left),'дней до цели'],[hours().toFixed(1),'часов всего'],[learned(),'слов выучено'],[lessons(),'уроков'],[S.level,'уровень'],[pct+'%','дневная норма']];
+ const start=pd(addD(t,-363));start.setDate(start.getDate()-((start.getDay()+6)%7));let cells='';
+ for(let d=new Date(start);ymd(d)<=t;d.setDate(d.getDate()+1)){const k=ymd(d),m=dayMin(k);cells+=`<i class="${m>=60?'l4':m>=30?'l3':m>=15?'l2':m>0?'l1':''} ${k===sel?'sel':''}" title="${k}: ${m} мин" onclick="sel='${k}';render()"></i>`}
+ const L=S.log[sel]||[];
+ const wk=[...Array(7)].map((_,i)=>{const k=addD(t,i-6),m=dayMin(k);return[m,['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][pd(k).getDay()]]});const mx=Math.max(30,...wk.map(x=>x[0]));
+ const plan=[['rev',due?`Повторить слова: ${due}`:'Повторений на сегодня нет',due?'cards':null],['new',`Новые слова: до ${S.npd}`,'cards'],['gr','Грамматика: сравнить времена','tenses'],['free','Занятие вне приложения (урок, фильм, книга)',null]];
+ const pl=S.plan[t]||[];
+ const rec=[];if(due)rec.push(`Сначала повторите ${due} сл. — так интервалы не собьются.`);if(!dm)rec.push('Сегодня пока без занятий: даже 10 минут сохранят серию.');if(streak()>=3)rec.push(`Серия ${streak()} дн. — держите ритм.`);if(!rec.length)rec.push('Норма выполнена. Добавьте занятие вне приложения, если оно было.');
+ return `<span class="tag">${new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</span>
+ <h1>${S.name?`Привет, <em>${esc(S.name)}</em>`:'Ваш личный <em>English Case</em>'}</h1>
+ <p class="mut">${S.name?'Шаг за шагом к уровню '+esc(S.goal)+'.':'Укажите имя в <a href="#" onclick="go(\'settings\');return false">настройках</a>.'}</p>
+ <div class="strip"><span>Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp; Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp; Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp; Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp;</span></div>
+ <div class="band"><span class="tag">Трекер обучения</span><h2>Ваши <em>дни</em> с английским</h2><div class="notes">${stats.map(s=>`<div class="note"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
+ <div class="card"><div class="row"><h3 class="gr">Активность за год</h3><span class="mut">Начало: ${S.start}</span></div>
+ <div class="hm">${cells}</div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row"><b>${sel}</b><span class="mut">${dayMin(sel)} мин</span></div>
+ ${L.map((e,i)=>`<div class="row" style="margin:6px 0"><span class="chip on">${esc(e.t)}</span><span class="gr">${e.m} мин ${esc(e.n)}</span><button class="x" onclick="delLog('${sel}',${i})">×</button></div>`).join('')||'<p class="mut">В этот день записей нет.</p>'}
+ <div class="row" style="margin-top:10px"><select id="lt" style="width:auto"><option>Урок</option><option>Фильм</option><option>Книга</option><option>Аудирование</option><option>Говорение</option><option>Письмо</option><option>Другое</option></select><input id="lm" type="number" min="1" placeholder="мин" style="width:80px"><input id="ln" class="gr" placeholder="Заметка"><button class="btn f s" onclick="manual()">Отметить занятие</button></div></div>
+ <div class="grid g2">
+ <div class="folder bl" data-t="План на сегодня"><div class="bar" style="margin-bottom:12px"><div style="width:${pct}%"></div></div><div class="mut" style="margin-bottom:8px;color:inherit">${dm} из ${S.daily} мин</div>
+ ${plan.map((p,i)=>`<div class="row" style="margin:6px 0"><input type="checkbox" style="width:18px" ${pl.includes(i)?'checked':''} onchange="togPlan(${i})"><span class="gr">${p[1]}</span>${p[2]?`<button class="btn s" onclick="go('${p[2]}')">Открыть</button>`:''}</div>`).join('')}</div>
+ <div class="folder t" data-t="Рекомендации">${rec.map(r=>`<p style="margin:0 0 8px">${r}</p>`).join('')}<div class="wk" style="margin-top:14px">${wk.map(x=>`<div><b style="height:${x[0]/mx*60}px"></b>${x[1]}</div>`).join('')}</div><div class="mut" style="color:inherit">Минуты за 7 дней</div></div></div>
+ <div class="card" style="margin-top:28px"><div class="row"><h3 class="gr">Мои цели</h3><button class="btn s" onclick="go('goals')">Все цели</button></div>${S.goals.filter(g=>g.st==='on').slice(0,3).map(goalRow).join('')||'<p class="mut">Нет активных целей.</p>'}</div>`}
+function manual(){const m=+$('#lm').value;if(!(m>0))return toast('Укажите минуты');addLog($('#lt').value,m,$('#ln').value,sel);render();toast('Занятие добавлено')}
+function delLog(d,i){S.log[d].splice(i,1);save();render()}
+function togPlan(i){const a=S.plan[today()]=S.plan[today()]||[];const k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);save()}
+/* goals */
+function prog(g){const cur=g.auto==='words'?learned():g.auto==='streak'?streak():g.auto==='hours'?+hours().toFixed(1):+g.cur;
+ if(g.b!==''&&g.b!==null&&+g.b!==+g.a){return{cur,p:Math.max(0,Math.min(100,Math.round((cur-g.a)/(g.b-g.a)*100)))}}
+ return{cur:null,p:g.subs.length?Math.round(g.subs.filter(s=>s[1]).length/g.subs.length*100):+g.cur||0}}
+function goalRow(g){const P=prog(g),left=Math.ceil((pd(g.dl)-pd(today()))/864e5);
+ return `<div style="margin:12px 0"><div class="row"><b class="gr">${esc(g.title)}</b><span class="mut">${P.cur!==null?P.cur+' / '+g.b+' '+esc(g.unit)+' · ':''}${P.p}% · ${left>=0?left+' дн.':'срок прошёл'}</span></div><div class="bar" style="margin-top:6px"><div style="width:${P.p}%"></div></div></div>`}
+function goals(){const list=S.goals.filter(g=>g.st===gf);
+ return `<h1>Мои <em>цели</em></h1><div class="row" style="margin-bottom:16px">${[['on','Активные'],['done','Завершённые'],['arch','Архив']].map(f=>`<button class="chip ${gf===f[0]?'on':''}" onclick="gf='${f[0]}';render()">${f[1]}</button>`).join('')}<span class="gr"></span><button class="btn f" onclick="goalForm()">Новая цель</button></div>
+ ${list.map(g=>{const P=prog(g);return `<div class="card"><div class="row"><h3 class="gr" style="margin:0">${esc(g.title)}</h3>${g.st==='on'?`<button class="btn s" onclick="setSt(${g.id},'done')">Завершить</button>`:''}${g.st!=='arch'?`<button class="btn s" onclick="setSt(${g.id},'arch')">В архив</button>`:`<button class="btn s" onclick="setSt(${g.id},'on')">Вернуть</button>`}<button class="btn s" onclick="goalForm(${g.id})">Изменить</button><button class="x" onclick="delGoal(${g.id})">×</button></div>
+ <p class="mut">${esc(g.desc)} ${g.start} → ${g.dl}</p>${goalRow(g)}
+ ${P.cur!==null&&!g.auto?`<div class="row"><label style="margin:0">Текущее значение</label><input type="number" value="${g.cur}" style="width:100px" onchange="setCur(${g.id},this.value)"></div>`:''}${g.auto?`<p class="mut">Прогресс обновляется автоматически (${{words:'выученные слова',streak:'серия дней',hours:'часы занятий'}[g.auto]}).</p>`:''}
+ ${g.subs.map((s,i)=>`<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" style="width:18px" ${s[1]?'checked':''} onchange="togSub(${g.id},${i})">${esc(s[0])}</label>`).join('')}</div>`}).join('')||'<p class="mut">Здесь пока пусто.</p>'}`}
+function goalForm(id){const g=S.goals.find(x=>x.id===id)||{title:'',desc:'',unit:'',a:0,b:'',cur:0,start:today(),dl:S.target,auto:'',subs:[]};
+ $('#dlg').innerHTML=`<h3>${id?'Изменить цель':'Новая цель'}</h3><label>Название</label><input id="gt" value="${esc(g.title)}"><label>Описание</label><input id="gd" value="${esc(g.desc)}">
+ <div class="row"><div class="gr"><label>Начало</label><input id="gs" type="date" value="${g.start}"></div><div class="gr"><label>Дедлайн</label><input id="ge" type="date" value="${g.dl}"></div></div>
+ <div class="row"><div class="gr"><label>Единица</label><input id="gu" value="${esc(g.unit)}" placeholder="слов, книг, мин"></div><div class="gr"><label>Начальное</label><input id="ga" type="number" value="${g.a}"></div><div class="gr"><label>Целевое (пусто — без числа)</label><input id="gb" type="number" value="${g.b}"></div></div>
+ <label>Обновление прогресса</label><select id="gx">${[['','Вручную'],['words','Авто: выученные слова'],['streak','Авто: серия дней'],['hours','Авто: часы занятий']].map(o=>`<option value="${o[0]}" ${g.auto===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+ <label>Этапы и подзадачи (по одному на строку)</label><textarea id="gz" rows="4">${esc(g.subs.map(s=>s[0]).join('\n'))}</textarea>
+ <div class="row" style="margin-top:16px"><button class="btn f" onclick="saveGoal(${id||0})">Сохранить</button><button class="btn" onclick="$('#dlg').close()">Отмена</button></div>`;$('#dlg').showModal()}
+function saveGoal(id){const t=$('#gt').value.trim();if(!t)return toast('Введите название');const old=S.goals.find(x=>x.id===id);
+ const names=$('#gz').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const g={id:id||S.ng++,title:t,desc:$('#gd').value,unit:$('#gu').value,a:+$('#ga').value||0,b:$('#gb').value===''?'':+$('#gb').value,cur:old?old.cur:0,start:$('#gs').value,dl:$('#ge').value,auto:$('#gx').value,st:old?old.st:'on',subs:names.map(n=>[n,(old&&old.subs.find(s=>s[0]===n)||[0,0])[1]])};
+ old?Object.assign(old,g):S.goals.push(g);save();$('#dlg').close();render()}
+const setSt=(id,s)=>{S.goals.find(g=>g.id===id).st=s;save();render()};
+const delGoal=id=>{if(confirm('Удалить цель?')){S.goals=S.goals.filter(g=>g.id!==id);save();render()}};
+const setCur=(id,v)=>{S.goals.find(g=>g.id===id).cur=+v;save();render()};
+const togSub=(id,i)=>{const s=S.goals.find(g=>g.id===id).subs[i];s[1]=s[1]?0:1;save();render()};
+/* words */
+function words(){let L=S.words.filter(w=>(!wq||(w.en+w.ru).toLowerCase().includes(wq.toLowerCase()))&&(wf==='all'||(wf==='fav'?w.fav:status(w)===wf)));
+ return `<h1>Личный <em>словарь</em></h1><p class="mut">${S.words.length} слов · выучено ${learned()}</p>
+ <div class="row" style="margin-bottom:12px"><input class="gr" id="q" placeholder="Поиск" value="${esc(wq)}" oninput="wq=this.value;rw()"><select style="width:auto" onchange="wf=this.value;render()">${['all','fav','Новое','Изучаю','Нужно повторить','Почти знаю','Выучено'].map(o=>`<option value="${o}" ${wf===o?'selected':''}>${{all:'Все',fav:'Избранное'}[o]||o}</option>`).join('')}</select><button class="btn f s" onclick="wordForm()">Добавить</button><button class="btn s" onclick="dataDlg('csv')">Экспорт CSV</button><button class="btn s" onclick="dataDlg('quizlet')">Для Quizlet</button><button class="btn s" onclick="dataDlg('icsv')">Импорт CSV</button></div><div id="wl">${wl(L)}</div>`}
+const wl=L=>L.map(w=>`<div class="card" style="padding:14px 18px;margin-bottom:10px"><div class="row"><b style="font-size:18px">${esc(w.en)}</b><span class="mut">/${esc(w.ipa)}/ · ${esc(w.pos)}</span><span class="gr"></span><span class="chip on">${status(w)}</span><button class="x" title="Озвучить" onclick="say('${esc(w.en).replace(/'/g,'')}')">🔊</button><button class="x" onclick="fav(${w.id})">${w.fav?'★':'☆'}</button><button class="x" onclick="wordForm(${w.id})">✎</button><button class="x" onclick="delW(${w.id})">×</button></div>
+ <div>${esc(w.ru)}</div>${w.ex?`<div class="mut"><i>${esc(w.ex)}</i> — ${esc(w.exru)}</div>`:''}${w.forms?`<div class="mut">V1–V2–V3: ${esc(w.forms)}</div>`:''}${w.note?`<div class="mut">Заметка: ${esc(w.note)}</div>`:''}</div>`).join('')||'<p class="mut">Ничего не найдено.</p>';
+function rw(){let L=S.words.filter(w=>(!wq||(w.en+w.ru).toLowerCase().includes(wq.toLowerCase()))&&(wf==='all'||(wf==='fav'?w.fav:status(w)===wf)));$('#wl').innerHTML=wl(L)}
+const fav=id=>{const w=S.words.find(x=>x.id===id);w.fav=w.fav?0:1;save();render()};
+const delW=id=>{if(confirm('Удалить слово?')){S.words=S.words.filter(w=>w.id!==id);save();render()}};
+function wordForm(id){const w=S.words.find(x=>x.id===id)||{en:'',ru:'',ipa:'',pos:'noun',ex:'',exru:'',forms:'',note:''};
+ const f=(k,l)=>`<label>${l}</label><input id="w_${k}" value="${esc(w[k])}">`;
+ $('#dlg').innerHTML=`<h3>${id?'Изменить слово':'Новое слово'}</h3>${f('en','Английское слово')}${f('ru','Перевод')}${f('ipa','Транскрипция IPA')}${f('pos','Часть речи')}${f('ex','Пример')}${f('exru','Перевод примера')}${f('forms','Формы глагола (go-went-gone)')}${f('note','Заметка')}<div class="row" style="margin-top:16px"><button class="btn f" onclick="saveW(${id||0})">Сохранить</button><button class="btn" onclick="$('#dlg').close()">Отмена</button></div>`;$('#dlg').showModal()}
+function saveW(id){const v=k=>$('#w_'+k).value.trim();if(!v('en')||!v('ru'))return toast('Нужны слово и перевод');const o={en:v('en'),ru:v('ru'),ipa:v('ipa'),pos:v('pos'),ex:v('ex'),exru:v('exru'),forms:v('forms'),note:v('note')};
+ const w=S.words.find(x=>x.id===id);w?Object.assign(w,o):S.words.push({id:S.nid++,...o,fav:0,seen:0,ef:2.5,iv:0,reps:0,due:'',first:''});save();$('#dlg').close();render()}
+function dataDlg(k){const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
+ let txt='',act='',ttl='';
+ if(k==='csv'){ttl='CSV: слова';txt=S.words.map(w=>[w.en,w.ru,w.ipa,w.pos,w.ex].map(q).join(',')).join('\n')}
+ if(k==='quizlet'){ttl='Для Quizlet (Import → Between term and definition: Tab)';txt=S.words.map(w=>w.en+'\t'+w.ru).join('\n')}
+ if(k==='icsv'){ttl='Импорт CSV: слово,перевод,IPA,часть речи,пример';act='importCsv()'}
+ if(k==='json'){ttl='Резервная копия всех данных';txt=JSON.stringify(S)}
+ if(k==='ijson'){ttl='Вставьте JSON-копию для восстановления';act='importJson()'}
+ $('#dlg').innerHTML=`<h3>${ttl}</h3><textarea id="dt" rows="10" ${act?'':'readonly'}>${esc(txt)}</textarea><div class="row" style="margin-top:14px">${act?`<button class="btn f" onclick="${act}">Импортировать</button>`:`<button class="btn f" onclick="cp()">Скопировать</button>`}<button class="btn" onclick="$('#dlg').close()">Закрыть</button></div>`;$('#dlg').showModal()}
+function cp(){const t=$('#dt');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Скопировано'),()=>toast('Выделите текст и скопируйте вручную'))}catch(e){toast('Выделите текст и скопируйте вручную')}}
+function importCsv(){let n=0;for(const l of $('#dt').value.split('\n')){const p=[...l.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].map(m=>m[1].replace(/^"|"$/g,'').replace(/""/g,'"'));if(p[0]&&p[1]){S.words.push({id:S.nid++,en:p[0],ru:p[1],ipa:p[2]||'',pos:p[3]||'',ex:p[4]||'',exru:'',forms:'',fav:0,seen:0,ef:2.5,iv:0,reps:0,due:'',first:''});n++}}save();$('#dlg').close();render();toast('Добавлено слов: '+n)}
+function importJson(){try{const d=JSON.parse($('#dt').value);if(!d.words||!d.goals)throw 0;S=d;save();$('#dlg').close();render();toast('Данные восстановлены')}catch(e){toast('Неверный формат JSON')}}
+/* cards */
+function cards(){
+ if(!C){const nl=S.npd-S.words.filter(w=>w.first===today()).length,n=Math.max(0,nl);const nw=S.words.filter(w=>!w.seen).length;
+  return `<h1>Карточки <em>SM‑2</em></h1><div class="card"><p>К повторению: <b>${dueWords().length}</b> · новых сегодня: <b>${Math.min(n,nw)}</b></p><p class="mut">Оценка «Не знаю» возвращает карточку в конец сессии, «Сложно» сокращает интервал, «Легко» — растягивает.</p><div class="row"><button class="btn f" onclick="startC('en')">Англ. → рус.</button><button class="btn" onclick="startC('ru')">Рус. → англ.</button></div></div>`}
+ if(C.i>=C.q.length)return `<h1>Сессия <em>завершена</em></h1><div class="card"><p>Оценено карточек: ${C.done}. Время записано в трекер.</p><button class="btn f" onclick="C=null;go('home')">На главную</button></div>`;
+ const w=C.q[C.i],front=C.dir==='en'?esc(w.en):esc(w.ru),back=C.dir==='en'?esc(w.ru):esc(w.en);
+ return `<div class="row"><span class="mut gr">${C.i+1} / ${C.q.length}</span><button class="btn s" onclick="C=null;render()">Выйти</button></div><div class="bar" style="margin:8px 0 16px"><div style="width:${C.i/C.q.length*100}%"></div></div>
+ <button class="fc" onclick="C.f=1;render()"><div class="w">${C.f?back:front}</div>${C.f?`<div class="mut" style="margin-top:8px">/${esc(w.ipa)}/</div><div style="margin-top:12px"><i>${esc(w.ex)}</i></div><div class="mut">${esc(w.exru)}</div>`:'<div class="mut" style="margin-top:10px">Нажмите, чтобы перевернуть</div>'}</button>
+ <div class="row" style="margin-top:12px"><button class="btn s" onclick="say('${esc(w.en).replace(/'/g,'')}')">🔊 Озвучить</button></div>
+ ${C.f?`<div class="row" style="margin-top:14px;justify-content:center">${['Не знаю','Сложно','Хорошо','Легко'].map((l,g)=>`<button class="btn ${g>1?'f':''}" onclick="grade(${g})">${l}</button>`).join('')}</div>`:''}`}
+function startC(dir){const nl=Math.max(0,S.npd-S.words.filter(w=>w.first===today()).length);const q=[...dueWords(),...S.words.filter(w=>!w.seen).slice(0,nl)];if(!q.length)return toast('Сегодня карточек нет');C={q,i:0,f:0,dir,done:0,t0:Date.now()};render()}
+function grade(g){const w=C.q[C.i],q=[1,3,4,5][g];if(!w.seen){w.seen=1;w.first=today()}
+ if(q<3){w.reps=0;w.iv=1;if(g===0)C.q.push(w)}else{w.reps++;w.iv=w.reps===1?1:w.reps===2?6:Math.round(w.iv*w.ef)}
+ w.ef=Math.max(1.3,w.ef+.1-(5-q)*(.08+(5-q)*.02));w.due=addD(today(),w.iv);C.done++;C.i++;C.f=0;
+ if(C.i>=C.q.length){addLog('Карточки',Math.max(1,(Date.now()-C.t0)/6e4),C.done+' карточек')}save();render()}
+/* tenses */
+const T=[['Present Simple','Факты, привычки, расписание','V1 (he/she/it: V+s)','I work. She works.','I don\'t work. She doesn\'t work.','Do you work? Does she work?','always, usually, often, every day','Не про «прямо сейчас» — для этого Present Continuous'],
+['Present Continuous','Действие происходит сейчас или в ближайших планах','am/is/are + V‑ing','I am working.','I am not working.','Are you working?','now, at the moment, today, tomorrow (план)','Не для привычек — для них Present Simple'],
+['Present Perfect','Результат важен сейчас; опыт','have/has + V3','I have finished.','I haven\'t finished.','Have you finished?','already, just, ever, never, yet, for, since','Нельзя с точным прошлым временем (yesterday)'],
+['Past Simple','Завершённое действие в прошлом','V2 / V+ed','I worked. I went.','I didn\'t work.','Did you work?','yesterday, last week, in 2020, ago','В отличие от Perfect — время указано или очевидно'],
+['Past Continuous','Процесс в момент в прошлом','was/were + V‑ing','I was working.','I wasn\'t working.','Were you working?','at 5 pm yesterday, while, when','Процесс, а не факт — это отличие от Past Simple'],
+['Future Simple','Спонтанные решения, прогнозы','will + V1','I will work.','I won\'t work.','Will you work?','tomorrow, soon, next year, probably','Запланированное лучше: be going to / Present Continuous']];
+let ti=0;
+function tenses(){const t=T[ti],r=['Когда','Формула','Утверждение','Отрицание','Вопрос','Слова-маркеры','Отличие'];
+ return `<h1>Таблица <em>времён</em></h1><div class="row" style="margin-bottom:14px">${T.map((x,i)=>`<button class="chip ${i===ti?'on':''}" onclick="ti=${i};render()">${x[0]}</button>`).join('')}</div><div class="card"><h3>${t[0]}</h3><table>${r.map((l,i)=>`<tr><th>${l}</th><td>${esc(t[i+1])}</td></tr>`).join('')}</table></div><p class="mut">Перфектные и Perfect Continuous времена будут добавлены следующим этапом.</p>`}
+/* settings */
+function settings(){const f=(k,l,t='text')=>`<div class="gr"><label>${l}</label><input type="${t}" value="${esc(S[k])}" onchange="S.${k}=this.type==='number'?+this.value:this.value;save();render()"></div>`;
+ const sl=(k,l,o)=>`<div class="gr"><label>${l}</label><select onchange="S.${k}=this.value;save();render()">${o.map(x=>`<option value="${x[0]}" ${S[k]===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>`;
+ return `<h1><em>Настройки</em></h1><div class="card"><div class="row">${f('name','Имя')}${sl('level','Текущий уровень',['A1','A1–A2','A2','B1','B2','C1','C2'].map(x=>[x,x]))}${sl('goal','Целевой уровень',['A2','B1','B2','C1','C2'].map(x=>[x,x]))}</div>
+ <div class="row">${f('start','Дата начала обучения','date')}${f('target','Дата цели','date')}</div><div class="row">${f('daily','Норма, мин в день','number')}${f('npd','Новых слов в день','number')}</div>
+ <div class="row">${sl('voice','Акцент озвучивания',[['en-GB','Британский'],['en-US','Американский']])}${f('rate','Скорость озвучивания (0.5–1.5)','number')}${sl('theme','Тема',[['auto','Авто'],['light','Светлая'],['dark','Тёмная']])}</div></div>
+ <div class="card"><h3>Данные</h3><p class="mut">Прогресс хранится в браузере на этом устройстве. Регулярно копируйте резервную копию.</p><div class="row"><button class="btn f" onclick="dataDlg('json')">Экспорт всех данных</button><button class="btn" onclick="dataDlg('ijson')">Импорт</button><button class="btn" onclick="if(confirm('Стереть все данные?')){S=def();save();render()}">Сбросить всё</button></div></div>`}
+/* 12 времён */
+const T12=[
+['Present Simple','Present','Факты, привычки, расписания, общие истины.','I/you/we/they + V1; he/she/it + V1+s','don\'t / doesn\'t + V1','Do / Does + S + V1?','always, usually, often, every day, never','После does/doesn\'t глагол без -s: «Does she work?». Русскоговорящие часто ставят -s дважды.','I work every day — Я работаю каждый день;The train leaves at 9 — Поезд отправляется в 9;Water boils at 100°C — Вода кипит при 100°C','С Continuous: Simple — привычка и факт, Continuous — процесс «сейчас».'],
+['Present Continuous','Present','Процесс прямо сейчас, временные ситуации, договорённые планы.','am / is / are + V-ing','am / is / are + not + V-ing','Am / Is / Are + S + V-ing?','now, at the moment, today, these days','Глаголы состояния (know, like, want) обычно не в Continuous: не «I am knowing».','I am reading now — Я читаю сейчас;We are meeting tomorrow — Мы встречаемся завтра (план);She is staying in Rome this week — Она на этой неделе живёт в Риме','С Simple: временное и текущее против постоянного.'],
+['Present Perfect','Present','Результат важен сейчас; жизненный опыт; период, не закончившийся до сих пор.','have / has + V3','haven\'t / hasn\'t + V3','Have / Has + S + V3?','already, yet, just, ever, never, for, since','Нельзя с точным прошлым (yesterday, in 2020). Русский прошедшее время «я потерял» подталкивает выбрать Past Simple.','I have lost my keys — Я потеряла ключи (их нет сейчас);Have you ever been to Rome? — Ты когда-нибудь была в Риме?;I have lived here for 3 years — Я живу здесь 3 года','С Past Simple: Perfect — связь с настоящим, Simple — завершённый эпизод.'],
+['Present Perfect Continuous','Present','Процесс длился и продолжается до сейчас или только что закончился; важна длительность.','have / has been + V-ing','haven\'t / hasn\'t been + V-ing','Have / Has + S + been + V-ing?','for, since, all day, lately, recently, how long','Не используется с глаголами состояния и с точным количеством результата: не «I have been writing 3 letters».','I have been learning English for a year — Я учу английский уже год;She is tired: she has been running — Она устала: она бегала;How long have you been waiting? — Как давно ты ждёшь?','С Present Perfect: Continuous — длительность и процесс, Perfect — результат и количество.'],
+['Past Simple','Past','Завершённое действие в прошлом, обычно с указанием времени.','S + V2 (V+ed)','didn\'t + V1','Did + S + V1?','yesterday, last week, in 2020, ago, when','После did глагол в начальной форме: «Did you go?», не «Did you went».','I visited Rome in 2022 — Я была в Риме в 2022;She didn\'t call me yesterday — Она не звонила мне вчера;What did you do last night? — Что ты делала вчера вечером?','С Present Perfect: есть время в прошлом — Past Simple.'],
+['Past Continuous','Past','Процесс в конкретный момент в прошлом; фон для другого действия.','was / were + V-ing','wasn\'t / weren\'t + V-ing','Was / Were + S + V-ing?','at 5 pm yesterday, while, when, all evening','Короткое завершённое событие — это Past Simple, а не Continuous.','I was reading at 8 pm — В 8 вечера я читала;While I was cooking, she called — Пока я готовила, она позвонила;They were laughing — Они смеялись','С Past Simple: Continuous — процесс-фон, Simple — событие на этом фоне.'],
+['Past Perfect','Past','Действие, произошедшее раньше другого действия в прошлом.','had + V3','hadn\'t + V3','Had + S + V3?','before, after, by the time, already, just','Если порядок событий и так ясен (after + Past Simple), Past Perfect не обязателен.','When I arrived, the film had started — Когда я пришла, фильм уже начался;She said she had finished — Она сказала, что закончила;I had never seen the sea before 2020 — До 2020 я не видела моря','С Past Simple: Perfect — «раньше», Simple — по порядку.'],
+['Past Perfect Continuous','Past','Длительный процесс, который шёл до момента в прошлом.','had been + V-ing','hadn\'t been + V-ing','Had + S + been + V-ing?','for, since, how long, before','Употребляется редко; не для состояний и не для результата.','I had been waiting for an hour when she came — Я ждала уже час, когда она пришла;His eyes were red: he had been crying — У него красные глаза: он плакал','С Past Perfect: Continuous — длительность, Perfect — результат.'],
+['Future Simple','Future','Решение в момент речи, прогноз, обещание.','will + V1','won\'t + V1','Will + S + V1?','tomorrow, soon, next week, probably, I think','После if / when / as soon as будущее выражают Present Simple: «If it rains, we will stay».','I\'ll call you tomorrow — Я позвоню тебе завтра;I think it will rain — Думаю, будет дождь;I will help you — Я помогу тебе','С going to: will — решение сейчас, going to — заранее принятый план.'],
+['Future Continuous','Future','Процесс в конкретный момент в будущем; вежливый вопрос о планах.','will be + V-ing','won\'t be + V-ing','Will + S + be + V-ing?','at 6 pm tomorrow, this time next week','Не для глаголов состояния.','This time tomorrow I will be flying to Lisbon — Завтра в это время я буду лететь в Лиссабон;Will you be using the car? — Тебе нужна будет машина?','С Future Simple: процесс в момент против факта.'],
+['Future Perfect','Future','К моменту в будущем действие уже завершится.','will have + V3','won\'t have + V3','Will + S + have + V3?','by, by the time, by next Monday, before','Нужен ориентир «к какому моменту» (by …).','I will have finished by Friday — Я закончу к пятнице;By 2027 she will have reached B1 — К 2027 она достигнет B1','С Perfect Continuous: результат против длительности.'],
+['Future Perfect Continuous','Future','К моменту в будущем действие будет длиться уже какое-то время.','will have been + V-ing','won\'t have been + V-ing','Will + S + have been + V-ing?','by …, for …','Редкое, чаще с for.','By June I will have been studying English for a year — К июню я буду учить английский уже год','С Future Perfect: длительность против результата.']];
+let cmp=[],wz={t:-1,a:-1};
+const TR=[['Когда',2],['Утверждение',3],['Отрицание',4],['Вопрос',5],['Маркеры',6],['Типичная ошибка',7],['Сравнение',9]];
+function tcmp(i){const k=cmp.indexOf(i);k<0?(cmp.length<3?cmp.push(i):toast('Максимум три времени')):cmp.splice(k,1);render()}
+function tsel(i){ti=i;render();const e=document.getElementById('det');if(e)e.scrollIntoView({behavior:'smooth'})}
+function tenses(){const d=T12[ti];
+ const A=['Simple — факт, привычка','Continuous — процесс','Perfect — результат к моменту','Perfect Continuous — длительность до момента'];
+ const wr=wz.t>=0&&wz.a>=0?T12[wz.t*4+wz.a]:null;
+ return `<h1>Все <em>времена</em></h1><p class="mut">Слова-маркеры — подсказки, а не закон: выбор зависит от смысла, а не от слова в предложении.</p>
+ <div class="card" style="overflow-x:auto"><table style="min-width:560px"><tr><th style="width:30px"></th><th style="width:190px">Время</th><td><b>Формула</b></td><td><b>Когда</b></td></tr>${T12.map((t,i)=>`<tr style="${i===ti?'background:var(--h1)':''}"><td><input type="checkbox" style="width:16px" ${cmp.includes(i)?'checked':''} onchange="tcmp(${i})" title="Сравнить"></td><td><a href="#" onclick="tsel(${i});return false"><b>${t[0]}</b></a></td><td>${esc(t[3])}</td><td>${esc(t[2])}</td></tr>`).join('')}</table><p class="mut" style="margin:8px 0 0">Отметьте 2–3 времени, чтобы сравнить; нажмите на название, чтобы открыть описание.</p></div>
+ ${cmp.length>1?`<div class="card" style="overflow-x:auto"><h3>Сравнение</h3><table style="min-width:${cmp.length*220}px"><tr><th></th>${cmp.map(i=>`<td><b>${T12[i][0]}</b></td>`).join('')}</tr>${TR.map(r=>`<tr><th>${r[0]}</th>${cmp.map(i=>`<td>${esc(T12[i][r[1]])}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+ <div class="folder bl" data-t="Какое время выбрать?"><p style="margin:0 0 6px"><b>1. Когда происходит действие?</b></p><div class="row">${['Настоящее','Прошлое','Будущее'].map((x,i)=>`<button class="chip ${wz.t===i?'on':''}" onclick="wz.t=${i};render()">${x}</button>`).join('')}</div>
+ ${wz.t>=0?`<p style="margin:12px 0 6px"><b>2. Что важно сказать?</b></p><div class="row">${A.map((x,i)=>`<button class="chip ${wz.a===i?'on':''}" onclick="wz.a=${i};render()">${x}</button>`).join('')}</div>`:''}
+ ${wr?`<p style="margin:14px 0 0">Подойдёт: <b>${wr[0]}</b> — ${esc(wr[2])} <button class="btn s" onclick="tsel(${wz.t*4+wz.a})">Открыть</button></p>`:''}</div>
+ <div class="card" id="det" style="margin-top:26px"><span class="tag">${d[1]}</span><h3>${d[0]}</h3><table>${TR.map(r=>`<tr><th>${r[0]}</th><td>${esc(d[r[1]])}</td></tr>`).join('')}<tr><th>Примеры</th><td>${d[8].split(';').map(x=>`<div>${esc(x)}</div>`).join('')}</td></tr></table></div>`}
+const VIEWS={home,goals,words,cards,tenses,settings};
+function render(){const th=S.theme;document.documentElement.dataset.t=th==='auto'?'':th;
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${V===n[0]?'on':''}" onclick="go('${n[0]}')"><svg viewBox="0 0 24 24"><path d="${IC[n[0]]}"/></svg>${n[1]}</button>`).join('');
+ $('#m').innerHTML=VIEWS[V]();$('#dt').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});save()}
+render();
+</script></body></html>

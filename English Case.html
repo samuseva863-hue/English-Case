@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Case</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#4a2a1a;--muted:#8a7468;--line:#e6dacb;--blue:#c9dffa;--blue2:#9fc3e6;--beige:#eadfd3;--tan:#d2b48c;--brown:#4d2a1a;--cream:#f4ece4;--h0:#efe9df;--h1:#d6e6f8;--h2:#a9c9ec;--h3:#6ea1d6;--h4:#4d2a1a;--note:#fdf7bf;color-scheme:light}
+:root[data-t=dark]{--bg:#1e1411;--card:#2b1d17;--ink:#f3e8dc;--muted:#b09c8e;--line:#43302a;--blue:#2b3d57;--blue2:#4c6f98;--beige:#3a2a23;--tan:#6d5640;--brown:#120b09;--cream:#2b1d17;--h0:#34251f;--h1:#2f4768;--h2:#4570a1;--h3:#6ea1d6;--h4:#f3e8dc;--note:#5a5430;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]):not([data-t=dark]){--bg:#1e1411;--card:#2b1d17;--ink:#f3e8dc;--muted:#b09c8e;--line:#43302a;--blue:#2b3d57;--blue2:#4c6f98;--beige:#3a2a23;--tan:#6d5640;--brown:#120b09;--cream:#2b1d17;--h0:#34251f;--h1:#2f4768;--h2:#4570a1;--h3:#6ea1d6;--h4:#f3e8dc;--note:#5a5430;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.serif,h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+em{font-style:italic}
+h1{font-size:44px;line-height:1.05;margin:0 0 6px}h2{font-size:32px;margin:0 0 14px;text-align:center}h3{font-size:22px;margin:0 0 8px}
+header{position:sticky;top:0;z-index:5;background:var(--blue);border-bottom:1px solid var(--blue2);height:60px;display:flex;align-items:center;padding:0 24px;gap:20px}
+header .brand{font:italic 500 28px 'Cormorant Garamond',serif}
+header .sp{flex:1}header small{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{display:flex;min-height:calc(100% - 60px)}
+nav{width:210px;padding:20px 12px;border-right:1px solid var(--line);position:sticky;top:60px;align-self:flex-start;height:calc(100vh - 60px)}
+nav button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--ink);padding:10px 14px;border-radius:999px;font:500 13px Inter;cursor:pointer;text-align:left;margin-bottom:4px}
+nav button.on{background:var(--brown);color:#faf6ef}
+nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;min-width:0;padding:32px clamp(16px,4vw,48px) 60px;max-width:1100px}
+.btn{border:1px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:9px 20px;font:500 13px Inter;cursor:pointer}
+.btn.f{background:var(--brown);color:#faf6ef;border-color:var(--brown)}.btn.b{background:var(--blue);border-color:var(--blue)}
+.btn.s{padding:5px 12px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.strip{background:var(--cream);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:10px 0;margin:24px calc(-1*clamp(16px,4vw,48px));font:italic 18px 'Cormorant Garamond',serif}
+.strip span{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip span{animation:none}}
+.band{background:var(--brown);color:#faf6ef;margin:0 calc(-1*clamp(16px,4vw,48px)) 24px;padding:36px clamp(16px,4vw,48px);border-radius:0}
+.band h2{color:#faf6ef}.band .tag{color:#d9c5b4;text-align:center;display:block;margin-bottom:6px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:22px}
+.note{color:#4d2a1a;padding:18px 14px;text-align:center;border-radius:4px;box-shadow:0 6px 14px #0004}
+.note:nth-child(5n+1){background:#e3dad2;transform:rotate(-1.5deg)}.note:nth-child(5n+2){background:var(--blue);transform:rotate(1deg)}.note:nth-child(5n+3){background:var(--note);transform:rotate(-.8deg)}.note:nth-child(5n+4){background:#f3e8e2;transform:rotate(1.4deg)}.note:nth-child(5n){background:#e3dad2;transform:rotate(-1deg)}
+.note b{display:block;font:500 38px/1 'Cormorant Garamond',serif}.note span{font-size:12px}
+.folder{position:relative;margin-top:22px;border-radius:0 14px 14px 14px;padding:20px;background:var(--beige)}
+.folder:before{content:attr(data-t);position:absolute;top:-20px;left:0;height:20px;padding:3px 14px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:inherit;border-radius:12px 12px 0 0}
+.folder.t{background:var(--tan);color:#3a2012}.folder.bl{background:var(--blue)}
+:root[data-t=dark] .folder.t{color:#f3e8dc}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);gap:3px;overflow-x:auto;padding-bottom:6px}
+.hm i{width:13px;height:13px;border-radius:3px;background:var(--h0);cursor:pointer;display:block}.hm i.sel{outline:2px solid var(--ink)}
+.l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
+.bar{height:8px;background:var(--h0);border-radius:9px;overflow:hidden}.bar>div{height:100%;background:var(--brown);border-radius:9px;transition:width .4s}
+:root[data-t=dark] .bar>div{background:var(--blue2)}
+input,select,textarea{font:14px Inter;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 3px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.row .gr{flex:1 1 140px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;background:none;color:var(--ink);cursor:pointer}.chip.on{background:var(--blue);border-color:var(--blue2)}
+.wk{display:flex;gap:8px;align-items:flex-end;height:90px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--muted)}.wk b{display:block;background:var(--blue2);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{width:150px;color:var(--muted);font-weight:500}
+.fc{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:var(--blue);border-radius:20px;padding:30px;border:0;color:var(--ink);width:100%}
+.fc .w{font:500 52px 'Cormorant Garamond',serif}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);width:min(560px,94vw);max-height:90vh;padding:24px}dialog::backdrop{background:#0006}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:20}#toast.on{opacity:1}
+.stamp{display:inline-block;border:2px dashed var(--ink);padding:4px 10px;font:500 20px 'Cormorant Garamond',serif;border-radius:3px;opacity:.7}
+.mut{color:var(--muted);font-size:13px}.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+@media(max-width:800px){
+ nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;display:flex;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto;border-right:0}
+ nav button{flex-direction:column;gap:2px;font-size:10px;padding:6px 10px;width:auto;margin:0;border-radius:12px;flex:1 0 auto}
+ main{padding-bottom:100px}h1{font-size:34px}header{padding:0 16px}#toast{bottom:90px}}
+</style></head><body>
+<header><span class="brand">English Case</span><span class="sp"></span><small id="dt"></small></header>
+<div class="wrap"><nav id="nav"></nav><main id="m"></main></div>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='ecase_v1';
+const SEED=`go|идти, ехать|ɡəʊ|verb|We go to Lisbon in May.|Мы едем в Лиссабон в мае.|go-went-gone
+have|иметь|hæv|verb|I have a big idea.|У меня есть большая идея.|have-had-had
+make|делать, создавать|meɪk|verb|She makes beautiful posters.|Она делает красивые постеры.|make-made-made
+take|брать|teɪk|verb|Take a taxi to the hotel.|Возьми такси до отеля.|take-took-taken
+see|видеть|siː|verb|I see a new film today.|Сегодня я смотрю новый фильм.|see-saw-seen
+get|получать|ɡet|verb|I get emails every morning.|Я получаю письма каждое утро.|get-got-got
+buy|покупать|baɪ|verb|I want to buy a ticket.|Я хочу купить билет.|buy-bought-bought
+write|писать|raɪt|verb|He writes a diary every night.|Он пишет дневник каждый вечер.|write-wrote-written
+read|читать|riːd|verb|I read a book on the train.|Я читаю книгу в поезде.|read-read-read
+speak|говорить|spiːk|verb|Can you speak slowly?|Можете говорить медленнее?|speak-spoke-spoken
+choose|выбирать|tʃuːz|verb|Choose a colour for the logo.|Выбери цвет для логотипа.|choose-chose-chosen
+build|строить|bɪld|verb|They build a strong brand.|Они строят сильный бренд.|build-built-built
+learn|учить, учиться|lɜːn|verb|I learn ten words a week.|Я учу десять слов в неделю.|learn (regular)
+travel|путешествовать|ˈtrævl|verb|I love to travel alone.|Я люблю путешествовать одна.|travel (regular)
+design|проектировать; дизайн|dɪˈzaɪn|verb|She designs book covers.|Она делает дизайн обложек.|design (regular)
+arrive|прибывать|əˈraɪv|verb|The train arrives at six.|Поезд прибывает в шесть.|arrive (regular)
+ticket|билет|ˈtɪkɪt|noun|Where can I buy a ticket?|Где можно купить билет?|
+luggage|багаж|ˈlʌɡɪdʒ|noun|My luggage is very heavy.|Мой багаж очень тяжёлый.|
+journey|путешествие, поездка|ˈdʒɜːni|noun|It was a long journey.|Это была долгая поездка.|
+passport|паспорт|ˈpɑːspɔːt|noun|Show your passport, please.|Покажите паспорт, пожалуйста.|
+customer|клиент|ˈkʌstəmə|noun|The customer likes our offer.|Клиенту нравится наше предложение.|
+brand|бренд|brænd|noun|Our brand is simple and warm.|Наш бренд простой и тёплый.|
+market|рынок|ˈmɑːkɪt|noun|The market is changing fast.|Рынок быстро меняется.|
+meeting|встреча, совещание|ˈmiːtɪŋ|noun|The meeting starts at ten.|Встреча начинается в десять.|
+deadline|крайний срок|ˈdedlaɪn|noun|The deadline is Friday.|Дедлайн — пятница.|
+colour|цвет|ˈkʌlə|noun|Blue is my favourite colour.|Синий — мой любимый цвет.|
+style|стиль|staɪl|noun|I like her personal style.|Мне нравится её личный стиль.|
+stage|сцена|steɪdʒ|noun|The actor walks onto the stage.|Актёр выходит на сцену.|
+feeling|чувство|ˈfiːlɪŋ|noun|I have a good feeling about it.|У меня хорошее предчувствие.|
+happy|счастливый|ˈhæpi|adj|I am happy today.|Сегодня я счастлива.|
+tired|уставший|ˈtaɪəd|adj|I am tired after work.|Я устала после работы.|
+nervous|нервничающий|ˈnɜːvəs|adj|I feel nervous before speaking.|Я нервничаю перед выступлением.|
+creative|творческий|kriˈeɪtɪv|adj|She is a very creative person.|Она очень творческий человек.|
+important|важный|ɪmˈpɔːtnt|adj|English is important for me.|Английский важен для меня.|
+sometimes|иногда|ˈsʌmtaɪmz|adv|Sometimes I watch films in English.|Иногда я смотрю фильмы на английском.|
+usually|обычно|ˈjuːʒuəli|adv|I usually study in the evening.|Обычно я занимаюсь вечером.|
+already|уже|ɔːlˈredi|adv|I have already finished.|Я уже закончила.|
+look forward to|ждать с нетерпением|lʊk ˈfɔːwəd tuː|phrasal|I look forward to the trip.|Жду поездку с нетерпением.|`;
+const mkSeed=()=>SEED.split('\n').map((l,i)=>{const p=l.split('|');return{id:i+1,en:p[0],ru:p[1],ipa:p[2],pos:p[3],ex:p[4],exru:p[5],forms:p[6]||'',fav:0,seen:0,ef:2.5,iv:0,reps:0,due:'',first:''}});
+const def=()=>({name:'',start:today(),target:'2027-09-01',level:'A1–A2',goal:'B1',daily:15,npd:5,voice:'en-GB',rate:.9,theme:'auto',log:{},plan:{},words:mkSeed(),nid:100,goals:[
+{id:1,title:'Достичь уровня B1',desc:'К 1 сентября 2027',unit:'',a:'',b:'',cur:0,start:today(),dl:'2027-09-01',auto:'',subs:[['Завершить A1',0],['Завершить A2',0],['Пройти тест B1',0]],st:'on'},
+{id:2,title:'Выучить 1000 слов',desc:'',unit:'слов',a:0,b:1000,cur:0,start:today(),dl:'2027-09-01',auto:'words',subs:[],st:'on'}],ng:3});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S)S=def();
+let V='home',sel=today(),gf='on',wq='',wf='all',C=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+const IC={home:'M3 11l9-8 9 8v10H3z',goals:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',words:'M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z',cards:'M3 7h14v12H3zM7 3h14v12',tenses:'M3 5h18M3 12h18M3 19h18M9 5v14',settings:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3'};
+const NAV=[['home','Главная'],['today','Сегодня'],['goals','Цели'],['words','Словарь'],['vocab','Лексика'],['cards','Карточки'],['grammar','Грамматика'],['tenses','Времена'],['tests','Тесты'],['map','Карта'],['errs','Ошибки'],['settings','Настройки']];IC.today='M8 2v4M16 2v4M3 8h18M5 5h14v16H5z';IC.map='M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z';IC.tests='M9 11l3 3 8-8M4 4h10v16H4z';IC.errs='M12 3l10 18H2zM12 10v5';
+function go(v){V=v;render();scrollTo(0,0)}
+/* --- stats --- */
+const dayMin=d=>(S.log[d]||[]).reduce((a,e)=>a+(+e.m||0),0);
+const days=()=>Object.keys(S.log).filter(d=>dayMin(d)>0).sort();
+function streak(){let d=today();if(!dayMin(d))d=addD(d,-1);let n=0;while(dayMin(d)){n++;d=addD(d,-1)}return n}
+function longest(){let b=0,c=0,p=null;for(const d of days()){c=p&&addD(p,1)===d?c+1:1;b=Math.max(b,c);p=d}return b}
+const learned=()=>S.words.filter(w=>w.iv>=21).length;
+const hours=()=>Object.keys(S.log).reduce((a,d)=>a+dayMin(d),0)/60;
+const lessons=()=>Object.values(S.log).flat().filter(e=>e.t==='Урок').length;
+const dueWords=()=>S.words.filter(w=>w.seen&&w.due<=today());
+function addLog(t,m,n,d){d=d||today();(S.log[d]=S.log[d]||[]).push({t,m:Math.round(m),n:n||''});save()}
+function status(w){return!w.seen?'Новое':w.iv>=21?'Выучено':w.due<=today()?'Нужно повторить':w.iv>=6?'Почти знаю':'Изучаю'}
+let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=()=>{loadV();if(typeof V!=='undefined'&&V==='settings')render()}}
+function pickV(){if(S.vname){const f=VOICES.find(v=>v.name===S.vname);if(f)return f}
+ const p=String(S.voice||'en-GB').toLowerCase();let L=VOICES.filter(v=>v.lang.replace('_','-').toLowerCase()===p);if(!L.length)L=VOICES.filter(v=>/^en/i.test(v.lang));
+ const sc=v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?4:0)+(/google|samantha|daniel|serena|karen|alex|microsoft/i.test(v.name)?2:0);
+ return L.sort((a,b)=>sc(b)-sc(a))[0]||null}
+function say(t){if(!('speechSynthesis' in window))return toast('Озвучивание недоступно в этом браузере');loadV();const v=pickV();
+ if(!v)return toast('Английский голос не найден. Установите его в настройках устройства');
+ const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=Math.min(+S.rate||.9,t.length<20?.85:1);speechSynthesis.cancel();speechSynthesis.speak(u)}
+/* --- views --- */
+function home(){
+ const t=today(),dm=dayMin(t),pct=Math.min(100,Math.round(dm/S.daily*100)),left=Math.ceil((pd(S.target)-pd(t))/864e5),due=dueWords().length;
+ const stats=[[streak(),'дней подряд'],[days().length,'дней занятий'],[longest(),'лучшая серия'],[Math.max(0,left),'дней до цели'],[hours().toFixed(1),'часов всего'],[learned(),'слов выучено'],[lessons(),'уроков'],[S.level,'уровень'],[pct+'%','дневная норма']];
+ const start=pd(addD(t,-363));start.setDate(start.getDate()-((start.getDay()+6)%7));let cells='';
+ for(let d=new Date(start);ymd(d)<=t;d.setDate(d.getDate()+1)){const k=ymd(d),m=dayMin(k);cells+=`<i class="${m>=60?'l4':m>=30?'l3':m>=15?'l2':m>0?'l1':''} ${k===sel?'sel':''}" title="${k}: ${m} мин" onclick="sel='${k}';render()"></i>`}
+ const L=S.log[sel]||[];
+ const wk=[...Array(7)].map((_,i)=>{const k=addD(t,i-6),m=dayMin(k);return[m,['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][pd(k).getDay()]]});const mx=Math.max(30,...wk.map(x=>x[0]));
+ const plan=[['rev',due?`Повторить слова: ${due}`:'Повторений на сегодня нет',due?'cards':null],['new',`Новые слова: до ${S.npd}`,'cards'],['gr','Грамматика: сравнить времена','tenses'],['free','Занятие вне приложения (урок, фильм, книга)',null]];
+ const pl=S.plan[t]||[];
+ const rec=[];if(due)rec.push(`Сначала повторите ${due} сл. — так интервалы не собьются.`);if(!dm)rec.push('Сегодня пока без занятий: даже 10 минут сохранят серию.');if(streak()>=3)rec.push(`Серия ${streak()} дн. — держите ритм.`);if(!rec.length)rec.push('Норма выполнена. Добавьте занятие вне приложения, если оно было.');
+ return `<span class="tag">${new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</span>
+ <h1>${S.name?`Привет, <em>${esc(S.name)}</em>`:'Ваш личный <em>English Case</em>'}</h1>
+ <p class="mut">${S.name?'Шаг за шагом к уровню '+esc(S.goal)+'.':'Укажите имя в <a href="#" onclick="go(\'settings\');return false">настройках</a>.'}</p>
+ <div class="strip"><span>Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp; Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp; Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp; Шаг за шагом к B1 &nbsp;✦&nbsp; Каждый день по чуть-чуть &nbsp;✦&nbsp;</span></div>
+ <div class="band"><span class="tag">Трекер обучения</span><h2>Ваши <em>дни</em> с английским</h2><div class="notes">${stats.map(s=>`<div class="note"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
+ <div class="card"><div class="row"><h3 class="gr">Активность за год</h3><span class="mut">Начало: ${S.start}</span></div>
+ <div class="hm">${cells}</div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row"><b>${sel}</b><span class="mut">${dayMin(sel)} мин</span></div>
+ ${L.map((e,i)=>`<div class="row" style="margin:6px 0"><span class="chip on">${esc(e.t)}</span><span class="gr">${e.m} мин ${esc(e.n)}</span><button class="x" onclick="delLog('${sel}',${i})">×</button></div>`).join('')||'<p class="mut">В этот день записей нет.</p>'}
+ <div class="row" style="margin-top:10px"><select id="lt" style="width:auto"><option>Урок</option><option>Фильм</option><option>Книга</option><option>Аудирование</option><option>Говорение</option><option>Письмо</option><option>Другое</option></select><input id="lm" type="number" min="1" placeholder="мин" style="width:80px"><input id="ln" class="gr" placeholder="Заметка"><button class="btn f s" onclick="manual()">Отметить занятие</button></div></div>
+ <div class="grid g2">
+ <div class="folder bl" data-t="План на сегодня"><div class="bar" style="margin-bottom:12px"><div style="width:${pct}%"></div></div><div class="mut" style="margin-bottom:8px;color:inherit">${dm} из ${S.daily} мин</div>
+ ${plan.map((p,i)=>`<div class="row" style="margin:6px 0"><input type="checkbox" style="width:18px" ${pl.includes(i)?'checked':''} onchange="togPlan(${i})"><span class="gr">${p[1]}</span>${p[2]?`<button class="btn s" onclick="go('${p[2]}')">Открыть</button>`:''}</div>`).join('')}</div>
+ <div class="folder t" data-t="Рекомендации">${rec.map(r=>`<p style="margin:0 0 8px">${r}</p>`).join('')}<div class="wk" style="margin-top:14px">${wk.map(x=>`<div><b style="height:${x[0]/mx*60}px"></b>${x[1]}</div>`).join('')}</div><div class="mut" style="color:inherit">Минуты за 7 дней</div></div></div>
+ <div class="card" style="margin-top:28px"><div class="row"><h3 class="gr">Мои цели</h3><button class="btn s" onclick="go('goals')">Все цели</button></div>${S.goals.filter(g=>g.st==='on').slice(0,3).map(goalRow).join('')||'<p class="mut">Нет активных целей.</p>'}</div>`}
+function manual(){const m=+$('#lm').value;if(!(m>0))return toast('Укажите минуты');addLog($('#lt').value,m,$('#ln').value,sel);render();toast('Занятие добавлено')}
+function delLog(d,i){S.log[d].splice(i,1);save();render()}
+function togPlan(i){const a=S.plan[today()]=S.plan[today()]||[];const k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);save()}
+/* goals */
+function prog(g){const cur=g.auto==='words'?learned():g.auto==='streak'?streak():g.auto==='hours'?+hours().toFixed(1):+g.cur;
+ if(g.b!==''&&g.b!==null&&+g.b!==+g.a){return{cur,p:Math.max(0,Math.min(100,Math.round((cur-g.a)/(g.b-g.a)*100)))}}
+ return{cur:null,p:g.subs.length?Math.round(g.subs.filter(s=>s[1]).length/g.subs.length*100):+g.cur||0}}
+function goalRow(g){const P=prog(g),left=Math.ceil((pd(g.dl)-pd(today()))/864e5);
+ return `<div style="margin:12px 0"><div class="row"><b class="gr">${esc(g.title)}</b><span class="mut">${P.cur!==null?P.cur+' / '+g.b+' '+esc(g.unit)+' · ':''}${P.p}% · ${left>=0?left+' дн.':'срок прошёл'}</span></div><div class="bar" style="margin-top:6px"><div style="width:${P.p}%"></div></div></div>`}
+function goals(){const list=S.goals.filter(g=>g.st===gf);
+ return `<h1>Мои <em>цели</em></h1><div class="row" style="margin-bottom:16px">${[['on','Активные'],['done','Завершённые'],['arch','Архив']].map(f=>`<button class="chip ${gf===f[0]?'on':''}" onclick="gf='${f[0]}';render()">${f[1]}</button>`).join('')}<span class="gr"></span><button class="btn f" onclick="goalForm()">Новая цель</button></div>
+ ${list.map(g=>{const P=prog(g);return `<div class="card"><div class="row"><h3 class="gr" style="margin:0">${esc(g.title)}</h3>${g.st==='on'?`<button class="btn s" onclick="setSt(${g.id},'done')">Завершить</button>`:''}${g.st!=='arch'?`<button class="btn s" onclick="setSt(${g.id},'arch')">В архив</button>`:`<button class="btn s" onclick="setSt(${g.id},'on')">Вернуть</button>`}<button class="btn s" onclick="goalForm(${g.id})">Изменить</button><button class="x" onclick="delGoal(${g.id})">×</button></div>
+ <p class="mut">${esc(g.desc)} ${g.start} → ${g.dl}</p>${goalRow(g)}
+ ${P.cur!==null&&!g.auto?`<div class="row"><label style="margin:0">Текущее значение</label><input type="number" value="${g.cur}" style="width:100px" onchange="setCur(${g.id},this.value)"></div>`:''}${g.auto?`<p class="mut">Прогресс обновляется автоматически (${{words:'выученные слова',streak:'серия дней',hours:'часы занятий'}[g.auto]}).</p>`:''}
+ ${g.subs.map((s,i)=>`<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" style="width:18px" ${s[1]?'checked':''} onchange="togSub(${g.id},${i})">${esc(s[0])}</label>`).join('')}</div>`}).join('')||'<p class="mut">Здесь пока пусто.</p>'}`}
+function goalForm(id){const g=S.goals.find(x=>x.id===id)||{title:'',desc:'',unit:'',a:0,b:'',cur:0,start:today(),dl:S.target,auto:'',subs:[]};
+ $('#dlg').innerHTML=`<h3>${id?'Изменить цель':'Новая цель'}</h3><label>Название</label><input id="gt" value="${esc(g.title)}"><label>Описание</label><input id="gd" value="${esc(g.desc)}">
+ <div class="row"><div class="gr"><label>Начало</label><input id="gs" type="date" value="${g.start}"></div><div class="gr"><label>Дедлайн</label><input id="ge" type="date" value="${g.dl}"></div></div>
+ <div class="row"><div class="gr"><label>Единица</label><input id="gu" value="${esc(g.unit)}" placeholder="слов, книг, мин"></div><div class="gr"><label>Начальное</label><input id="ga" type="number" value="${g.a}"></div><div class="gr"><label>Целевое (пусто — без числа)</label><input id="gb" type="number" value="${g.b}"></div></div>
+ <label>Обновление прогресса</label><select id="gx">${[['','Вручную'],['words','Авто: выученные слова'],['streak','Авто: серия дней'],['hours','Авто: часы занятий']].map(o=>`<option value="${o[0]}" ${g.auto===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+ <label>Этапы и подзадачи (по одному на строку)</label><textarea id="gz" rows="4">${esc(g.subs.map(s=>s[0]).join('\n'))}</textarea>
+ <div class="row" style="margin-top:16px"><button class="btn f" onclick="saveGoal(${id||0})">Сохранить</button><button class="btn" onclick="$('#dlg').close()">Отмена</button></div>`;$('#dlg').showModal()}
+function saveGoal(id){const t=$('#gt').value.trim();if(!t)return toast('Введите название');const old=S.goals.find(x=>x.id===id);
+ const names=$('#gz').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const g={id:id||S.ng++,title:t,desc:$('#gd').value,unit:$('#gu').value,a:+$('#ga').value||0,b:$('#gb').value===''?'':+$('#gb').value,cur:old?old.cur:0,start:$('#gs').value,dl:$('#ge').value,auto:$('#gx').value,st:old?old.st:'on',subs:names.map(n=>[n,(old&&old.subs.find(s=>s[0]===n)||[0,0])[1]])};
+ old?Object.assign(old,g):S.goals.push(g);save();$('#dlg').close();render()}
+const setSt=(id,s)=>{S.goals.find(g=>g.id===id).st=s;save();render()};
+const delGoal=id=>{if(confirm('Удалить цель?')){S.goals=S.goals.filter(g=>g.id!==id);save();render()}};
+const setCur=(id,v)=>{S.goals.find(g=>g.id===id).cur=+v;save();render()};
+const togSub=(id,i)=>{const s=S.goals.find(g=>g.id===id).subs[i];s[1]=s[1]?0:1;save();render()};
+/* words */
+function words(){let L=S.words.filter(w=>(!wq||(w.en+w.ru).toLowerCase().includes(wq.toLowerCase()))&&(wf==='all'||(wf==='fav'?w.fav:status(w)===wf)));
+ return `<h1>Личный <em>словарь</em></h1><p class="mut">${S.words.length} слов · выучено ${learned()}</p>
+ <div class="row" style="margin-bottom:12px"><input class="gr" id="q" placeholder="Поиск" value="${esc(wq)}" oninput="wq=this.value;rw()"><select style="width:auto" onchange="wf=this.value;render()">${['all','fav','Новое','Изучаю','Нужно повторить','Почти знаю','Выучено'].map(o=>`<option value="${o}" ${wf===o?'selected':''}>${{all:'Все',fav:'Избранное'}[o]||o}</option>`).join('')}</select><button class="btn f s" onclick="wordForm()">Добавить</button><button class="btn s" onclick="dataDlg('csv')">Экспорт CSV</button><button class="btn s" onclick="dataDlg('quizlet')">Для Quizlet</button><button class="btn s" onclick="dataDlg('icsv')">Импорт CSV</button></div><div id="wl">${wl(L)}</div>`}
+const wl=L=>L.map(w=>`<div class="card" style="padding:14px 18px;margin-bottom:10px"><div class="row"><b style="font-size:18px">${esc(w.en)}</b><span class="mut">/${esc(w.ipa)}/ · ${esc(w.pos)}</span><span class="gr"></span><span class="chip on">${status(w)}</span><button class="x" title="Озвучить" onclick="say('${esc(w.en).replace(/'/g,'')}')">🔊</button><button class="x" onclick="fav(${w.id})">${w.fav?'★':'☆'}</button><button class="x" onclick="wordForm(${w.id})">✎</button><button class="x" onclick="delW(${w.id})">×</button></div>
+ <div>${esc(w.ru)}</div>${w.ex?`<div class="mut"><i>${esc(w.ex)}</i> — ${esc(w.exru)}</div>`:''}${w.forms?`<div class="mut">V1–V2–V3: ${esc(w.forms)}</div>`:''}${w.note?`<div class="mut">Заметка: ${esc(w.note)}</div>`:''}</div>`).join('')||'<p class="mut">Ничего не найдено.</p>';
+function rw(){let L=S.words.filter(w=>(!wq||(w.en+w.ru).toLowerCase().includes(wq.toLowerCase()))&&(wf==='all'||(wf==='fav'?w.fav:status(w)===wf)));$('#wl').innerHTML=wl(L)}
+const fav=id=>{const w=S.words.find(x=>x.id===id);w.fav=w.fav?0:1;save();render()};
+const delW=id=>{if(confirm('Удалить слово?')){S.words=S.words.filter(w=>w.id!==id);save();render()}};
+function wordForm(id){const w=S.words.find(x=>x.id===id)||{en:'',ru:'',ipa:'',pos:'noun',ex:'',exru:'',forms:'',note:''};
+ const f=(k,l)=>`<label>${l}</label><input id="w_${k}" value="${esc(w[k])}">`;
+ $('#dlg').innerHTML=`<h3>${id?'Изменить слово':'Новое слово'}</h3>${f('en','Английское слово')}${f('ru','Перевод')}${f('ipa','Транскрипция IPA')}${f('pos','Часть речи')}${f('ex','Пример')}${f('exru','Перевод примера')}${f('forms','Формы глагола (go-went-gone)')}${f('note','Заметка')}<div class="row" style="margin-top:16px"><button class="btn f" onclick="saveW(${id||0})">Сохранить</button><button class="btn" onclick="$('#dlg').close()">Отмена</button></div>`;$('#dlg').showModal()}
+function saveW(id){const v=k=>$('#w_'+k).value.trim();if(!v('en')||!v('ru'))return toast('Нужны слово и перевод');const o={en:v('en'),ru:v('ru'),ipa:v('ipa'),pos:v('pos'),ex:v('ex'),exru:v('exru'),forms:v('forms'),note:v('note')};
+ const w=S.words.find(x=>x.id===id);w?Object.assign(w,o):S.words.push({id:S.nid++,...o,fav:0,seen:0,ef:2.5,iv:0,reps:0,due:'',first:''});save();$('#dlg').close();render()}
+function dataDlg(k){const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
+ let txt='',act='',ttl='';
+ if(k==='csv'){ttl='CSV: слова';txt=S.words.map(w=>[w.en,w.ru,w.ipa,w.pos,w.ex].map(q).join(',')).join('\n')}
+ if(k==='quizlet'){ttl='Для Quizlet (Import → Between term and definition: Tab)';txt=S.words.map(w=>w.en+'\t'+w.ru).join('\n')}
+ if(k==='icsv'){ttl='Импорт CSV: слово,перевод,IPA,часть речи,пример';act='importCsv()'}
+ if(k==='json'){ttl='Резервная копия всех данных';txt=JSON.stringify(S)}
+ if(k==='ijson'){ttl='Вставьте JSON-копию для восстановления';act='importJson()'}
+ $('#dlg').innerHTML=`<h3>${ttl}</h3><textarea id="dt" rows="10" ${act?'':'readonly'}>${esc(txt)}</textarea><div class="row" style="margin-top:14px">${act?`<button class="btn f" onclick="${act}">Импортировать</button>`:`<button class="btn f" onclick="cp()">Скопировать</button>`}<button class="btn" onclick="$('#dlg').close()">Закрыть</button></div>`;$('#dlg').showModal()}
+function cp(){const t=$('#dt');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Скопировано'),()=>toast('Выделите текст и скопируйте вручную'))}catch(e){toast('Выделите текст и скопируйте вручную')}}
+function importCsv(){let n=0;for(const l of $('#dt').value.split('\n')){const p=[...l.matchAll(/("([^"]|"")*"|[^,]*)(,|$)/g)].map(m=>m[1].replace(/^"|"$/g,'').replace(/""/g,'"'));if(p[0]&&p[1]){S.words.push({id:S.nid++,en:p[0],ru:p[1],ipa:p[2]||'',pos:p[3]||'',ex:p[4]||'',exru:'',forms:'',fav:0,seen:0,ef:2.5,iv:0,reps:0,due:'',first:''});n++}}save();$('#dlg').close();render();toast('Добавлено слов: '+n)}
+function importJson(){try{const d=JSON.parse($('#dt').value);if(!d.words||!d.goals)throw 0;S=d;save();$('#dlg').close();render();toast('Данные восстановлены')}catch(e){toast('Неверный формат JSON')}}
+/* cards */
+function cards(){
+ if(!C){const nl=S.npd-S.words.filter(w=>w.first===today()).length,n=Math.max(0,nl);const nw=S.words.filter(w=>!w.seen).length;
+  return `<h1>Карточки <em>SM‑2</em></h1><div class="card"><p>К повторению: <b>${dueWords().length}</b> · новых сегодня: <b>${Math.min(n,nw)}</b></p><p class="mut">Оценка «Не знаю» возвращает карточку в конец сессии, «Сложно» сокращает интервал, «Легко» — растягивает.</p><div class="row"><button class="btn f" onclick="startC('en')">Англ. → рус.</button><button class="btn" onclick="startC('ru')">Рус. → англ.</button></div></div>`}
+ if(C.i>=C.q.length)return `<h1>Сессия <em>завершена</em></h1><div class="card"><p>Оценено карточек: ${C.done}. Время записано в трекер.</p><button class="btn f" onclick="C=null;go('home')">На главную</button></div>`;
+ const w=C.q[C.i],front=C.dir==='en'?esc(w.en):esc(w.ru),back=C.dir==='en'?esc(w.ru):esc(w.en);
+ return `<div class="row"><span class="mut gr">${C.i+1} / ${C.q.length}</span><button class="btn s" onclick="C=null;render()">Выйти</button></div><div class="bar" style="margin:8px 0 16px"><div style="width:${C.i/C.q.length*100}%"></div></div>
+ <button class="fc" onclick="C.f=1;render()"><div class="w">${C.f?back:front}</div>${C.f?`<div class="mut" style="margin-top:8px">/${esc(w.ipa)}/</div><div style="margin-top:12px"><i>${esc(w.ex)}</i></div><div class="mut">${esc(w.exru)}</div>`:'<div class="mut" style="margin-top:10px">Нажмите, чтобы перевернуть</div>'}</button>
+ <div class="row" style="margin-top:12px"><button class="btn s" onclick="say('${esc(w.en).replace(/'/g,'')}')">🔊 Озвучить</button></div>
+ ${C.f?`<div class="row" style="margin-top:14px;justify-content:center">${['Не знаю','Сложно','Хорошо','Легко'].map((l,g)=>`<button class="btn ${g>1?'f':''}" onclick="grade(${g})">${l}</button>`).join('')}</div>`:''}`}
+function startC(dir){const nl=Math.max(0,S.npd-S.words.filter(w=>w.first===today()).length);const q=[...dueWords(),...S.words.filter(w=>!w.seen).slice(0,nl)];if(!q.length)return toast('Сегодня карточек нет');C={q,i:0,f:0,dir,done:0,t0:Date.now()};render()}
+function grade(g){const w=C.q[C.i],q=[1,3,4,5][g];if(!w.seen){w.seen=1;w.first=today()}
+ if(q<3){w.reps=0;w.iv=1;if(g===0)C.q.push(w)}else{w.reps++;w.iv=w.reps===1?1:w.reps===2?6:Math.round(w.iv*w.ef)}
+ w.ef=Math.max(1.3,w.ef+.1-(5-q)*(.08+(5-q)*.02));w.due=addD(today(),w.iv);C.done++;C.i++;C.f=0;
+ if(C.i>=C.q.length){addLog('Карточки',Math.max(1,(Date.now()-C.t0)/6e4),C.done+' карточек')}save();render()}
+/* tenses */
+const T=[['Present Simple','Факты, привычки, расписание','V1 (he/she/it: V+s)','I work. She works.','I don\'t work. She doesn\'t work.','Do you work? Does she work?','always, usually, often, every day','Не про «прямо сейчас» — для этого Present Continuous'],
+['Present Continuous','Действие происходит сейчас или в ближайших планах','am/is/are + V‑ing','I am working.','I am not working.','Are you working?','now, at the moment, today, tomorrow (план)','Не для привычек — для них Present Simple'],
+['Present Perfect','Результат важен сейчас; опыт','have/has + V3','I have finished.','I haven\'t finished.','Have you finished?','already, just, ever, never, yet, for, since','Нельзя с точным прошлым временем (yesterday)'],
+['Past Simple','Завершённое действие в прошлом','V2 / V+ed','I worked. I went.','I didn\'t work.','Did you work?','yesterday, last week, in 2020, ago','В отличие от Perfect — время указано или очевидно'],
+['Past Continuous','Процесс в момент в прошлом','was/were + V‑ing','I was working.','I wasn\'t working.','Were you working?','at 5 pm yesterday, while, when','Процесс, а не факт — это отличие от Past Simple'],
+['Future Simple','Спонтанные решения, прогнозы','will + V1','I will work.','I won\'t work.','Will you work?','tomorrow, soon, next year, probably','Запланированное лучше: be going to / Present Continuous']];
+let ti=0;
+function tenses(){const t=T[ti],r=['Когда','Формула','Утверждение','Отрицание','Вопрос','Слова-маркеры','Отличие'];
+ return `<h1>Таблица <em>времён</em></h1><div class="row" style="margin-bottom:14px">${T.map((x,i)=>`<button class="chip ${i===ti?'on':''}" onclick="ti=${i};render()">${x[0]}</button>`).join('')}</div><div class="card"><h3>${t[0]}</h3><table>${r.map((l,i)=>`<tr><th>${l}</th><td>${esc(t[i+1])}</td></tr>`).join('')}</table></div><p class="mut">Перфектные и Perfect Continuous времена будут добавлены следующим этапом.</p>`}
+/* settings */
+function settings(){const f=(k,l,t='text')=>`<div class="gr"><label>${l}</label><input type="${t}" value="${esc(S[k])}" onchange="S.${k}=this.type==='number'?+this.value:this.value;save();render()"></div>`;
+ const sl=(k,l,o)=>`<div class="gr"><label>${l}</label><select onchange="S.${k}=this.value;save();render()">${o.map(x=>`<option value="${x[0]}" ${S[k]===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>`;
+ return `<h1><em>Настройки</em></h1><div class="card"><div class="row">${f('name','Имя')}${sl('level','Текущий уровень',['A1','A1–A2','A2','B1','B2','C1','C2'].map(x=>[x,x]))}${sl('goal','Целевой уровень',['A2','B1','B2','C1','C2'].map(x=>[x,x]))}</div>
+ <div class="row">${f('start','Дата начала обучения','date')}${f('target','Дата цели','date')}</div><div class="row">${f('daily','Норма, мин в день','number')}${f('npd','Новых слов в день','number')}</div>
+ <div class="row">${sl('voice','Акцент озвучивания',[['en-GB','Британский'],['en-US','Американский']])}${f('rate','Скорость озвучивания (0.5–1.5)','number')}${sl('theme','Тема',[['auto','Авто'],['light','Светлая'],['dark','Тёмная']])}</div></div>
+ <div class="card"><h3>Голос озвучивания</h3><select onchange="S.vname=this.value;save()"><option value="">Автовыбор лучшего английского голоса</option>${VOICES.filter(v=>/^en/i.test(v.lang)).map(v=>`<option value="${esc(v.name)}" ${S.vname===v.name?'selected':''}>${esc(v.name)} (${v.lang})</option>`).join('')}</select><div class="row" style="margin-top:10px"><button class="btn s" onclick="say('Hello! How are you today?')">Проверить голос</button><span class="mut">Найдено английских голосов: ${VOICES.filter(v=>/^en/i.test(v.lang)).length}</span></div><p class="mut">Качество зависит от голосов устройства. Лучшие варианты — пункты с «Natural», «Google», «Premium» или «Enhanced» (в Chrome и Edge их обычно больше; на iPhone и Mac добавляются в «Настройки → Спец. возможности → Озвучивание»). Это синтезированная речь, а не запись диктора.</p></div>
+ <div class="card"><h3>Данные</h3><p class="mut">Прогресс хранится в браузере на этом устройстве. Регулярно копируйте резервную копию.</p><div class="row"><button class="btn f" onclick="dataDlg('json')">Экспорт всех данных</button><button class="btn" onclick="dataDlg('ijson')">Импорт</button><button class="btn" onclick="if(confirm('Стереть все данные?')){S=def();save();render()}">Сбросить всё</button></div></div>`}
+/* 12 времён */
+const T12=[
+['Present Simple','Present','Факты, привычки, расписания, общие истины.','I/you/we/they + V1; he/she/it + V1+s','don\'t / doesn\'t + V1','Do / Does + S + V1?','always, usually, often, every day, never','После does/doesn\'t глагол без -s: «Does she work?». Русскоговорящие часто ставят -s дважды.','I work every day — Я работаю каждый день;The train leaves at 9 — Поезд отправляется в 9;Water boils at 100°C — Вода кипит при 100°C','С Continuous: Simple — привычка и факт, Continuous — процесс «сейчас».'],
+['Present Continuous','Present','Процесс прямо сейчас, временные ситуации, договорённые планы.','am / is / are + V-ing','am / is / are + not + V-ing','Am / Is / Are + S + V-ing?','now, at the moment, today, these days','Глаголы состояния (know, like, want) обычно не в Continuous: не «I am knowing».','I am reading now — Я читаю сейчас;We are meeting tomorrow — Мы встречаемся завтра (план);She is staying in Rome this week — Она на этой неделе живёт в Риме','С Simple: временное и текущее против постоянного.'],
+['Present Perfect','Present','Результат важен сейчас; жизненный опыт; период, не закончившийся до сих пор.','have / has + V3','haven\'t / hasn\'t + V3','Have / Has + S + V3?','already, yet, just, ever, never, for, since','Нельзя с точным прошлым (yesterday, in 2020). Русский прошедшее время «я потерял» подталкивает выбрать Past Simple.','I have lost my keys — Я потеряла ключи (их нет сейчас);Have you ever been to Rome? — Ты когда-нибудь была в Риме?;I have lived here for 3 years — Я живу здесь 3 года','С Past Simple: Perfect — связь с настоящим, Simple — завершённый эпизод.'],
+['Present Perfect Continuous','Present','Процесс длился и продолжается до сейчас или только что закончился; важна длительность.','have / has been + V-ing','haven\'t / hasn\'t been + V-ing','Have / Has + S + been + V-ing?','for, since, all day, lately, recently, how long','Не используется с глаголами состояния и с точным количеством результата: не «I have been writing 3 letters».','I have been learning English for a year — Я учу английский уже год;She is tired: she has been running — Она устала: она бегала;How long have you been waiting? — Как давно ты ждёшь?','С Present Perfect: Continuous — длительность и процесс, Perfect — результат и количество.'],
+['Past Simple','Past','Завершённое действие в прошлом, обычно с указанием времени.','S + V2 (V+ed)','didn\'t + V1','Did + S + V1?','yesterday, last week, in 2020, ago, when','После did глагол в начальной форме: «Did you go?», не «Did you went».','I visited Rome in 2022 — Я была в Риме в 2022;She didn\'t call me yesterday — Она не звонила мне вчера;What did you do last night? — Что ты делала вчера вечером?','С Present Perfect: есть время в прошлом — Past Simple.'],
+['Past Continuous','Past','Процесс в конкретный момент в прошлом; фон для другого действия.','was / were + V-ing','wasn\'t / weren\'t + V-ing','Was / Were + S + V-ing?','at 5 pm yesterday, while, when, all evening','Короткое завершённое событие — это Past Simple, а не Continuous.','I was reading at 8 pm — В 8 вечера я читала;While I was cooking, she called — Пока я готовила, она позвонила;They were laughing — Они смеялись','С Past Simple: Continuous — процесс-фон, Simple — событие на этом фоне.'],
+['Past Perfect','Past','Действие, произошедшее раньше другого действия в прошлом.','had + V3','hadn\'t + V3','Had + S + V3?','before, after, by the time, already, just','Если порядок событий и так ясен (after + Past Simple), Past Perfect не обязателен.','When I arrived, the film had started — Когда я пришла, фильм уже начался;She said she had finished — Она сказала, что закончила;I had never seen the sea before 2020 — До 2020 я не видела моря','С Past Simple: Perfect — «раньше», Simple — по порядку.'],
+['Past Perfect Continuous','Past','Длительный процесс, который шёл до момента в прошлом.','had been + V-ing','hadn\'t been + V-ing','Had + S + been + V-ing?','for, since, how long, before','Употребляется редко; не для состояний и не для результата.','I had been waiting for an hour when she came — Я ждала уже час, когда она пришла;His eyes were red: he had been crying — У него красные глаза: он плакал','С Past Perfect: Continuous — длительность, Perfect — результат.'],
+['Future Simple','Future','Решение в момент речи, прогноз, обещание.','will + V1','won\'t + V1','Will + S + V1?','tomorrow, soon, next week, probably, I think','После if / when / as soon as будущее выражают Present Simple: «If it rains, we will stay».','I\'ll call you tomorrow — Я позвоню тебе завтра;I think it will rain — Думаю, будет дождь;I will help you — Я помогу тебе','С going to: will — решение сейчас, going to — заранее принятый план.'],
+['Future Continuous','Future','Процесс в конкретный момент в будущем; вежливый вопрос о планах.','will be + V-ing','won\'t be + V-ing','Will + S + be + V-ing?','at 6 pm tomorrow, this time next week','Не для глаголов состояния.','This time tomorrow I will be flying to Lisbon — Завтра в это время я буду лететь в Лиссабон;Will you be using the car? — Тебе нужна будет машина?','С Future Simple: процесс в момент против факта.'],
+['Future Perfect','Future','К моменту в будущем действие уже завершится.','will have + V3','won\'t have + V3','Will + S + have + V3?','by, by the time, by next Monday, before','Нужен ориентир «к какому моменту» (by …).','I will have finished by Friday — Я закончу к пятнице;By 2027 she will have reached B1 — К 2027 она достигнет B1','С Perfect Continuous: результат против длительности.'],
+['Future Perfect Continuous','Future','К моменту в будущем действие будет длиться уже какое-то время.','will have been + V-ing','won\'t have been + V-ing','Will + S + have been + V-ing?','by …, for …','Редкое, чаще с for.','By June I will have been studying English for a year — К июню я буду учить английский уже год','С Future Perfect: длительность против результата.']];
+let cmp=[],wz={t:-1,a:-1};
+const TR=[['Когда',2],['Утверждение',3],['Отрицание',4],['Вопрос',5],['Маркеры',6],['Типичная ошибка',7],['Сравнение',9]];
+function tcmp(i){const k=cmp.indexOf(i);k<0?(cmp.length<3?cmp.push(i):toast('Максимум три времени')):cmp.splice(k,1);render()}
+function tsel(i){ti=i;render();const e=document.getElementById('det');if(e)e.scrollIntoView({behavior:'smooth'})}
+function tenses(){const d=T12[ti];
+ const A=['Simple — факт, привычка','Continuous — процесс','Perfect — результат к моменту','Perfect Continuous — длительность до момента'];
+ const wr=wz.t>=0&&wz.a>=0?T12[wz.t*4+wz.a]:null;
+ return `<h1>Все <em>времена</em></h1><p class="mut">Слова-маркеры — подсказки, а не закон: выбор зависит от смысла, а не от слова в предложении.</p>
+ <div class="card" style="overflow-x:auto"><table style="min-width:560px"><tr><th style="width:30px"></th><th style="width:190px">Время</th><td><b>Формула</b></td><td><b>Когда</b></td></tr>${T12.map((t,i)=>`<tr style="${i===ti?'background:var(--h1)':''}"><td><input type="checkbox" style="width:16px" ${cmp.includes(i)?'checked':''} onchange="tcmp(${i})" title="Сравнить"></td><td><a href="#" onclick="tsel(${i});return false"><b>${t[0]}</b></a></td><td>${esc(t[3])}</td><td>${esc(t[2])}</td></tr>`).join('')}</table><p class="mut" style="margin:8px 0 0">Отметьте 2–3 времени, чтобы сравнить; нажмите на название, чтобы открыть описание.</p></div>
+ ${cmp.length>1?`<div class="card" style="overflow-x:auto"><h3>Сравнение</h3><table style="min-width:${cmp.length*220}px"><tr><th></th>${cmp.map(i=>`<td><b>${T12[i][0]}</b></td>`).join('')}</tr>${TR.map(r=>`<tr><th>${r[0]}</th>${cmp.map(i=>`<td>${esc(T12[i][r[1]])}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+ <div class="folder bl" data-t="Какое время выбрать?"><p style="margin:0 0 6px"><b>1. Когда происходит действие?</b></p><div class="row">${['Настоящее','Прошлое','Будущее'].map((x,i)=>`<button class="chip ${wz.t===i?'on':''}" onclick="wz.t=${i};render()">${x}</button>`).join('')}</div>
+ ${wz.t>=0?`<p style="margin:12px 0 6px"><b>2. Что важно сказать?</b></p><div class="row">${A.map((x,i)=>`<button class="chip ${wz.a===i?'on':''}" onclick="wz.a=${i};render()">${x}</button>`).join('')}</div>`:''}
+ ${wr?`<p style="margin:14px 0 0">Подойдёт: <b>${wr[0]}</b> — ${esc(wr[2])} <button class="btn s" onclick="tsel(${wz.t*4+wz.a})">Открыть</button></p>`:''}</div>
+ <div class="card" id="det" style="margin-top:26px"><span class="tag">${d[1]}</span><h3>${d[0]}</h3><table>${TR.map(r=>`<tr><th>${r[0]}</th><td>${esc(d[r[1]])}</td></tr>`).join('')}<tr><th>Примеры</th><td>${d[8].split(';').map(x=>`<div>${esc(x)}</div>`).join('')}</td></tr></table></div>`}
+/* тесты */
+const QB=[
+[`To be`,'c',`She ___ a designer.`,[`is`,`are`,`am`],0,`С he/she/it используется is. Am — только с I, are — с you/we/they.`],
+[`To be`,'c',`I ___ from Russia.`,[`am`,`is`,`are`],0,`После I всегда am: I am (I'm).`],
+[`To be`,'c',`There ___ two chairs in the room.`,[`are`,`is`,`am`],0,`There are + множественное число, there is + единственное.`],
+[`Present Simple`,'c',`He ___ coffee every morning.`,[`drinks`,`drink`,`is drinking`],0,`Привычка → Present Simple; с he/she/it глагол получает -s.`],
+[`Present Simple`,'f',`She ___ (not like) tea. Напишите отрицание.`,[`doesn't like`,`does not like`],0,`Отрицание: doesn't + V1 (без -s): She doesn't like tea.`],
+[`Present Simple`,'c',`___ you work on Saturdays?`,[`Do`,`Does`,`Are`],0,`Вопрос с you → Do + подлежащее + V1.`],
+[`Present Simple`,'f',`Исправьте ошибку: She don't like tea.`,[`She doesn't like tea`,`She does not like tea`],0,`С she нужен doesn't, а не don't.`],
+[`Present Simple`,'c',`My sister ___ in Paris.`,[`lives`,`live`,`is live`],0,`Постоянный факт, she → lives. Не нужен to be перед глаголом.`],
+[`Present Continuous`,'c',`Look! It ___ now.`,[`is raining`,`rains`,`rain`],0,`Процесс прямо сейчас → am/is/are + V-ing.`],
+[`Present Continuous`,'f',`I ___ (read) a book right now.`,[`am reading`,`'m reading`],0,`right now → am + V-ing: am reading.`],
+[`Past Simple`,'c',`Yesterday I ___ to the cinema.`,[`went`,`go`,`have gone`],0,`yesterday → Past Simple; go — неправильный глагол: go–went–gone.`],
+[`Past Simple`,'f',`She ___ (buy) a ticket last week.`,[`bought`],0,`buy–bought–bought; last week → Past Simple.`],
+[`Past Simple`,'c',`Did you ___ the film?`,[`see`,`saw`,`seen`],0,`После did глагол в начальной форме: Did you see…?`],
+[`Past Simple`,'f',`He ___ (write) a letter yesterday.`,[`wrote`],0,`write–wrote–written.`],
+[`Present Perfect`,'c',`I have never ___ to Rome.`,[`been`,`was`,`be`],0,`have + V3: be–was–been. Опыт без точного времени.`],
+[`Present Perfect`,'c',`She ___ already finished.`,[`has`,`have`,`is`],0,`С she → has + V3.`],
+[`Present Perfect`,'c',`I ___ him yesterday.`,[`saw`,`have seen`,`have saw`],0,`С yesterday (точное время) нельзя Present Perfect — нужен Past Simple.`],
+[`Present Perfect`,'c',`I have lived here ___ 2020.`,[`since`,`for`,`from`],0,`since + момент начала, for + период (for three years).`],
+[`Present Perfect`,'f',`I have ___ (take) many photos.`,[`taken`],0,`take–took–taken.`],
+[`Past Continuous`,'c',`While I ___, she called.`,[`was cooking`,`cooked`,`am cooking`],0,`Процесс-фон в прошлом → was/were + V-ing.`],
+[`Будущее`,'c',`I think it ___ rain tomorrow.`,[`will`,`is going`,`does`],0,`Прогноз на основе мнения: will + V1.`],
+[`Будущее`,'c',`We ___ visit Lisbon next month; we've bought tickets.`,[`are going to`,`will`,`visit`],0,`Заранее принятое решение, план → be going to.`],
+[`Условные`,'c',`If it rains, we ___ at home.`,[`will stay`,`stay will`,`would stayed`],0,`First Conditional: if + Present Simple, will + V1.`],
+[`Артикли`,'c',`She is ___ engineer.`,[`an`,`a`,`the`],0,`Перед гласным звуком — an. Профессия — неопределённый артикль.`],
+[`Артикли`,'c',`I saw ___ film. ___ film was great.`,[`a / The`,`the / A`,`a / A`],0,`Первое упоминание — a, повторное (уже известное) — the.`],
+[`Предлоги`,'c',`The meeting is ___ Monday.`,[`on`,`at`,`in`],0,`Дни недели → on.`],
+[`Предлоги`,'c',`I get up ___ 7 o'clock.`,[`at`,`on`,`in`],0,`Точное время → at.`],
+[`Модальные`,'c',`You ___ smoke here. It's forbidden.`,[`mustn't`,`don't have to`,`needn't`],0,`mustn't — запрет; don't have to — не обязательно.`],
+[`Степени сравнения`,'c',`This book is ___ than that one.`,[`more interesting`,`interestinger`,`most interesting`],0,`Длинные прилагательные: more + прилагательное + than.`],
+[`Степени сравнения`,'f',`She is ___ (tall) than me.`,[`taller`],0,`Короткие прилагательные: -er + than.`],
+[`Исчисляемые`,'c',`How ___ money do you have?`,[`much`,`many`,`a few`],0,`money неисчисляемое → much; many — для исчисляемых.`]];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const nz=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+const ens=()=>{S.hist=S.hist||{};S.err=S.err||{};S.sess=S.sess||[]};
+const rightOf=it=>it[1]==='c'?it[3][it[4]]:it[3][0];
+let Q=null,qtopic='';
+function startQ(mode){ens();let pool=QB.map((q,i)=>i).filter(i=>!qtopic||QB[i][0]===qtopic);
+ if(mode==='err')pool=pool.filter(i=>S.err[i]&&S.err[i].ok<2);
+ if(!pool.length)return toast(mode==='err'?'Ошибок для тренировки нет':'Нет заданий по теме');
+ pool=pool.map(i=>[i,((S.hist[i]||{}).n||0)+Math.random()*.9]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+ Q={mode,list:pool.slice(0,mode==='quick'?5:mode==='exam'?12:10),i:0,res:[],t0:Date.now(),fb:null,o:null};render()}
+function qans(v){const id=Q.list[Q.i],it=QB[id];let ok,mine;
+ if(it[1]==='c'){mine=Q.o[v][0];ok=Q.o[v][1]}else{if(!String(v).trim())return toast('Введите ответ');mine=v;ok=it[3].some(a=>nz(a)===nz(v))}
+ const h=S.hist[id]=S.hist[id]||{n:0,c:0};h.n++;if(ok)h.c++;
+ if(!ok){const e=S.err[id]=S.err[id]||{n:0,ok:0};e.n++;e.ok=0;e.mine=mine;e.last=today()}else if(S.err[id])S.err[id].ok++;
+ Q.res.push({id,ok,mine});save();Q.mode==='exam'?qnext():(Q.fb={ok,mine},render())}
+function qnext(){Q.i++;Q.o=null;Q.fb=null;if(Q.i>=Q.list.length){const sc=Q.res.filter(r=>r.ok).length;S.sess.push({d:today(),mode:Q.mode,sc,n:Q.list.length});addLog('Тест',Math.max(1,(Date.now()-Q.t0)/6e4),sc+'/'+Q.list.length);Q.end=1}render()}
+const MN={learn:'Обучающий',quick:'Быстрый (5 заданий)',exam:'Экзамен',err:'Работа над ошибками'};
+function tests(){ens();
+ if(!Q){const tp=[...new Set(QB.map(q=>q[0]))],H=Object.values(S.hist),att=H.reduce((a,h)=>a+h.n,0),cor=H.reduce((a,h)=>a+h.c,0);
+  return `<h1><em>Тесты</em></h1><p class="mut">В базе ${QB.length} заданий уровней A1–B1. Попыток: ${att}${att?` · верно ${Math.round(cor/att*100)}%`:''}. Задания, которые вы ещё не видели, показываются первыми.</p>
+  <div class="card"><label>Тема</label><select onchange="qtopic=this.value"><option value="">Все темы</option>${tp.map(t=>`<option ${qtopic===t?'selected':''}>${t}</option>`).join('')}</select><div class="row" style="margin-top:14px">${['learn','quick','exam','err'].map((m,i)=>`<button class="btn ${i?'':'f'}" onclick="startQ('${m}')">${MN[m]}</button>`).join('')}</div><p class="mut">Обучающий и быстрый режимы объясняют каждый ответ, экзамен — только в конце.</p></div>
+  ${S.sess.length?`<div class="card"><h3>История попыток</h3>${S.sess.slice(-6).reverse().map(s=>`<div class="row"><span class="gr">${s.d} · ${MN[s.mode]}</span><b>${s.sc}/${s.n}</b></div>`).join('')}</div>`:''}`}
+ if(Q.end){const sc=Q.res.filter(r=>r.ok).length,bad=Q.res.filter(r=>!r.ok);
+  return `<h1>Результат: <em>${sc} из ${Q.list.length}</em></h1>${bad.map(r=>{const it=QB[r.id];return `<div class="card"><div class="tag">${it[0]}</div><p>${esc(it[2])}</p><p>Ваш ответ: <b>${esc(r.mine)}</b> · Верно: <b>${esc(rightOf(it))}</b></p><p class="mut">${it[5]}</p></div>`}).join('')||'<p>Без ошибок.</p>'}<div class="row"><button class="btn f" onclick="Q=null;render()">В меню тестов</button>${bad.length?`<button class="btn" onclick="Q=null;go('errs')">К работе над ошибками</button>`:''}</div>`}
+ const id=Q.list[Q.i],it=QB[id];if(!Q.o&&it[1]==='c')Q.o=sh(it[3].map((t,k)=>[t,k===it[4]]));
+ const fb=Q.fb;
+ return `<div class="row"><span class="mut gr">${MN[Q.mode]} · ${Q.i+1} / ${Q.list.length}</span><button class="btn s" onclick="Q=null;render()">Выйти</button></div><div class="bar" style="margin:8px 0 16px"><div style="width:${Q.i/Q.list.length*100}%"></div></div>
+ <div class="card"><div class="tag">${it[0]}</div><h3 style="font-size:26px;margin:8px 0 14px">${esc(it[2])}</h3>
+ ${it[1]==='c'?Q.o.map((o,k)=>`<button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:8px;${fb?(o[1]?'background:var(--h1)':o[0]===fb.mine?'opacity:.5;text-decoration:line-through':''):''}" ${fb?'disabled':''} onclick="qans(${k})">${esc(o[0])}</button>`).join(''):`<div class="row"><input id="qa" class="gr" placeholder="Ваш ответ" ${fb?'disabled value="'+esc(fb.mine)+'"':''} onkeydown="if(event.key==='Enter')qans(this.value)">${fb?'':'<button class="btn f" onclick="qans($(\'#qa\').value)">Проверить</button>'}</div>`}
+ ${fb?`<div style="margin-top:14px;padding:14px;border-radius:14px;background:${fb.ok?'var(--h1)':'var(--beige)'}"><b>${fb.ok?'Верно':'Неверно'}</b>${fb.ok?'':` — ваш ответ: ${esc(fb.mine)}. Правильно: <b>${esc(rightOf(it))}</b>`}<p style="margin:8px 0 0">${it[5]}</p></div><div class="row" style="margin-top:12px"><button class="btn f" onclick="qnext()">${Q.i+1>=Q.list.length?'Завершить':'Дальше'}</button></div>`:''}</div>`}
+function errs(){ens();const L=Object.keys(S.err).sort((a,b)=>S.err[b].n-S.err[a].n);
+ return `<h1>Работа над <em>ошибками</em></h1><p class="mut">Ошибки собираются из тестов автоматически. Исправленной считается ошибка, если вы дважды подряд ответили верно.</p><div class="row" style="margin-bottom:14px"><button class="btn f" onclick="errTrain()">Тренировать ошибки</button></div>
+ ${L.map(i=>{const e=S.err[i],it=QB[i];if(!it)return '';return `<div class="card"><div class="row"><span class="tag gr">${it[0]}</span><span class="chip ${e.ok>=2?'on':''}">${e.ok>=2?'Исправлено':'Требует повторения'}</span></div><p style="margin:6px 0">${esc(it[2])}</p><p style="margin:0">Мой ответ: <b>${esc(e.mine)}</b> · Верно: <b>${esc(rightOf(it))}</b> · ошибок: ${e.n}</p><p class="mut" style="margin:6px 0 0">${it[5]}</p></div>`}).join('')||'<div class="card"><p>Пока ошибок нет. Пройдите тест — неверные ответы появятся здесь.</p></div>'}`}
+function errTrain(){ens();if(!Object.values(S.err).some(e=>e.ok<2))return toast('Ошибок для тренировки нет');qtopic='';V='tests';startQ('err')}
+/* Сегодня и Карта */
+const TOP=()=>[...new Set(QB.map(q=>q[0]))];
+const TMAP={'Present Simple':0,'Present Continuous':1,'Present Perfect':2,'Past Simple':4,'Past Continuous':5,'Будущее':8};
+function tstat(t){ens();let n=0,c=0,er=0,tot=0;QB.forEach((q,i)=>{if(q[0]!==t)return;tot++;const h=S.hist[i];if(h){n+=h.n;c+=h.c}if(S.err[i]&&S.err[i].ok<2)er++});const acc=n?c/n:0;
+ return{n,c,er,tot,acc,st:!n?'Не начато':(er&&acc<.7)?'Требуется повторение':(acc>=.85&&n>=tot*2&&!er)?'Освоено':acc>=.7?'Закрепляю':'Изучаю'}}
+function focus(){const L=TOP().map(t=>[t,tstat(t)]);const w=L.filter(x=>x[1].n>=3&&x[1].acc<.6).sort((a,b)=>a[1].acc-b[1].acc)[0];
+ if(w)return{t:w[0],why:'слабая тема, верно '+Math.round(w[1].acc*100)+'%'};const nw=L.find(x=>!x[1].n);if(nw)return{t:nw[0],why:'следующая тема программы'};return{t:L.sort((a,b)=>a[1].acc-b[1].acc)[0][0],why:'закрепление'}}
+const openQ=(t,m)=>{qtopic=t;V='tests';startQ(m)};
+const openT=i=>{V='tenses';tsel(i)};
+const cycS=i=>{const o=[0,15,30,60];S.sch[i]=o[(o.indexOf(S.sch[i])+1)%4];save();render()};
+function togTp(i){const a=S.tp[today()]=S.tp[today()]||[],k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);save();render()}
+function today_(){ens();S.sch=S.sch||[15,60,15,60,15,60,15];S.tp=S.tp||{};
+ const dn=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],wi=(new Date().getDay()+6)%7,m=S.sch[wi],f=focus(),due=dueWords().length,errN=Object.values(S.err).filter(e=>e.ok<2).length,tx=TMAP[f.t],it=[];
+ if(m>0){if(due)it.push(['Повторить слова: '+due,5,"go('cards')"]);it.push(['Новые слова: '+S.npd,5,"go('cards')"]);
+  if(tx!==undefined)it.push(['Прочитать: '+T12[tx][0],10,`openT(${tx})`]);
+  it.push([`Тест по теме «${f.t}»`,m>=30?10:5,`openQ('${f.t}','${m>=30?'learn':'quick'}')`]);
+  if(m>=60){if(errN)it.push(['Работа над ошибками: '+errN,10,'errTrain()']);const l2=TOP().map(t=>[t,tstat(t)]).filter(x=>x[0]!==f.t&&x[1].n).sort((a,b)=>a[1].acc-b[1].acc)[0];if(l2)it.push([`Повторение: «${l2[0]}»`,10,`openQ('${l2[0]}','learn')`]);it.push(['Занятие вне приложения (урок, фильм, книга): отметьте на главной',20,"go('home')"])}
+  if(wi===6)it.push(['Недельный контроль: смешанный экзамен',15,"openQ('','exam')"])}
+ const dn_=(S.tp[today()]||[]),tot=it.reduce((a,x)=>a+x[1],0),dm=dayMin(today());
+ return `<span class="tag">${dn[wi]}, ${today()}</span><h1>Урок на <em>сегодня</em></h1>
+ <div class="card"><p class="mut" style="margin:0 0 8px">Нагрузка по дням (мин). Нажмите на день, чтобы изменить: 0 → 15 → 30 → 60.</p><div class="row">${S.sch.map((x,i)=>`<button class="chip ${i===wi?'on':''}" onclick="cycS(${i})">${dn[i]} · ${x}</button>`).join('')}</div></div>
+ ${m?`<div class="folder bl" data-t="Фокус дня"><b style="font-size:18px">${f.t}</b> <span class="mut" style="color:inherit">— ${f.why}</span><div class="bar" style="margin:12px 0 4px"><div style="width:${Math.min(100,Math.round(dm/m*100))}%"></div></div><div class="mut" style="color:inherit">Сегодня ${dm} из ${m} мин · план ≈ ${tot} мин</div></div>
+ <div class="card" style="margin-top:26px">${it.map((x,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" style="width:18px" ${dn_.includes(i)?'checked':''} onchange="togTp(${i})"><span class="gr">${x[0]}</span><span class="mut">${x[1]} мин</span><button class="btn s" onclick="${x[2]}">Открыть</button></div>`).join('')}</div>`:'<div class="card"><p>Сегодня выходной по вашему расписанию.</p></div>'}
+ <p class="mut">Урок строится заново каждый день по вашим результатам: слабая тема (верно менее 60% после 3+ ответов) получает приоритет, иначе идёт следующая тема. Пропущенные дни не накапливаются. Тем в базе пока ${TOP().length}, поэтому урок ограничен этими материалами.</p>`}
+function map_(){const L=TOP().map(t=>[t,tstat(t)]),f=focus(),dn=L.filter(x=>x[1].st==='Освоено').length;
+ return `<h1>Карта <em>обучения</em></h1><p class="mut">Освоено тем: ${dn} из ${L.length} (A1–B1). Статус считается по вашим ответам в тестах; никакие темы не блокируются.</p>
+ <div class="card">${L.map(([t,s])=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span style="width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);background:${s.st==='Освоено'?'var(--brown)':s.st==='Не начато'?'var(--h0)':'var(--blue2)'}"></span><div class="gr"><b>${t}</b>${t===f.t?' <span class="chip on">следующий</span>':''}<div class="bar" style="margin-top:6px"><div style="width:${Math.round(s.acc*100)}%"></div></div></div><span class="chip">${s.st}</span><button class="btn s" onclick="openQ('${t}','learn')">Тест</button></div>`).join('')}</div>`}
+IC.grammar='M4 5h16M4 10h10M4 15h16M4 20h10';
+/* Грамматика */
+const GR=[
+{id:'be',t:`To be`,lv:'A1',q:'To be',r:`To be — «быть, являться». В русском в настоящем времени этот глагол опускают («я студент»), а в английском он обязателен: предложение без глагола не строится. С ним говорят, кто вы, откуда, сколько лет, каково состояние.`,f:[`+ : I am (I'm) · he/she/it is (she's) · you/we/they are (we're)`,`− : I am not · he/she/it isn't · you/we/they aren't`,`? : Am I…? · Is she…? · Are you…? (глагол выходит на первое место)`],x:`В вопросе «I am not» превращается в «Aren't I?». Формы «amn't» не существует.`,e:`«I student» вместо «I am a student». «She has 20 years» вместо «She is 20» — возраст строится с to be.`,w:`В русском глагол-связка в настоящем не нужен, поэтому мы автоматически пропускаем её и по-английски.`,c:`To be — состояние, профессия, возраст: I am cold (мне холодно). Have — обладание: I have a cold (у меня простуда).`,ex:`I am a designer. — Я дизайнер.;She is 25. — Ей 25 лет.;We are from Russia. — Мы из России.;It is cold today. — Сегодня холодно.;They are at the airport. — Они в аэропорту.;He isn't tired. — Он не устал.;Are you ready? — Ты готова?;Is the hotel near the station? — Отель рядом с вокзалом?;I'm not nervous. — Я не нервничаю.;Where are you from? — Откуда вы?`,m:`I am · he/she/it is · you/we/they are. Вопрос — глагол вперёд. Отрицание — + not.`},
+{id:'ps',t:`Present Simple`,lv:'A1',q:'Present Simple',r:`Привычки, регулярные действия, факты, расписания. Глагол стоит в начальной форме, только с he/she/it появляется окончание -s. В отрицании и вопросе нужен do/does.`,f:[`+ : I/you/we/they work · he/she/it works`,`− : don't work · doesn't work`,`? : Do you work? · Does she work?`],x:`-s → -es после s, sh, ch, x, o (watches, goes). Согласная + y → -ies (studies); гласная + y → -ys (plays). have → has.`,e:`«She don't like», «Does she works?» (-s ставят дважды), «I am work».`,w:`В русском глагол меняется по лицам, а в английском «маркер лица» переходит к does/doesn't, поэтому -s у глагола после него лишнее.`,c:`Present Simple — привычка (I read every day), Present Continuous — процесс сейчас (I am reading now).`,ex:`I work every day. — Я работаю каждый день.;She drinks coffee in the morning. — Она пьёт кофе утром.;He doesn't eat meat. — Он не ест мясо.;Do you speak English? — Ты говоришь по-английски?;The train leaves at 9. — Поезд отправляется в 9.;We usually travel in May. — Мы обычно путешествуем в мае.;Does your sister live in Paris? — Твоя сестра живёт в Париже?;Water boils at 100°C. — Вода кипит при 100°C.;I don't watch TV. — Я не смотрю телевизор.;She studies design. — Она учится на дизайнера.`,m:`he/she/it + V-s. Отрицание и вопрос: do/does + V1 (без -s).`},
+{id:'art',t:`Артикли a / an / the`,lv:'A1',q:'Артикли',r:`A/an — «один из многих», первое упоминание предмета. The — конкретный, уже известный или единственный предмет. Без артикля — множественное число и неисчисляемые существительные в общем смысле.`,f:[`a + согласный звук (a book, a university)`,`an + гласный звук (an apple, an hour)`,`the + конкретное / единственное (the sun)`],x:`Решает ЗВУК, а не буква: an hour, a university. Без артикля: языки, еда в общем смысле, большинство городов и стран.`,e:`«I am engineer» вместо «I am an engineer»; «I like the music», когда речь о музыке вообще.`,w:`В русском артиклей нет, а смысл «новое — известное» передаётся порядком слов, поэтому мы не замечаем эту разницу.`,c:`A book — любая; the book — та, о которой мы уже знаем. Books — книги вообще.`,ex:`I have a brother. — У меня есть брат.;She is an engineer. — Она инженер.;I saw a film. The film was great. — Я видела фильм. Фильм был отличный.;The sun is hot. — Солнце горячее.;Open the window, please. — Открой окно, пожалуйста.;I love music. — Я люблю музыку.;We stay at a hotel. — Мы остановимся в отеле.;It takes an hour. — Это занимает час.;I live in London. — Я живу в Лондоне.;The woman in red is my teacher. — Женщина в красном — моя учительница.`,m:`Первый раз — a/an. Уже известно / единственное — the. Общее и мн. число — без артикля.`}];
+GR.push(
+{id:'there',t:`There is / There are`,lv:'A1',q:'There is / are',r:`Конструкция сообщает, что что-то существует или находится где-то. There is — для единственного числа и неисчисляемых слов, there are — для множественного. Предложение начинается с there, а место обычно называют в конце.`,f:[`+ : There is a café near here. · There are two cafés here.`,`− : There isn't a bank. · There aren't any seats.`,`? : Is there a bank? · Are there any seats? Ответы: Yes, there is. / No, there aren't.`],x:`При перечислении глагол согласуется с первым предметом: There is a pen and two books. В речи говорят there's, но there're не пишут. В отрицании и вопросе с множественным числом обычно нужен any.`,e:`«In the room is a table» (русский порядок слов), «It is a café near here» вместо «There is…», «There are a table».`,w:`В русском «в комнате стол» — само расположение слов говорит о существовании. В английском предложению нужно формальное подлежащее, им и служит there.`,c:`There is a book on the table — мы впервые сообщаем о книге. The book is on the table — книга уже известна, мы говорим, где она.`,ex:`There is a café near the hotel. — Рядом с отелем есть кафе.;There are two beds in the room. — В номере две кровати.;Is there a bank near here? — Здесь рядом есть банк?;Are there any museums in the city? — В городе есть музеи?;There isn't any milk. — Молока нет.;There aren't many people today. — Сегодня мало людей.;There's a message for you. — Для вас есть сообщение.;Yes, there is. — Да, есть.;No, there aren't. — Нет, не есть (их нет).;There is a lot of traffic. — Очень много машин.`,m:`Один предмет — There is. Несколько — There are. Вопрос: Is/Are there…? Отрицание: isn't/aren't (any).`},
+{id:'can',t:`Can / Can't`,lv:'A1',q:'Can / Can\'t',r:`Can — модальный глагол: умение, возможность, разрешение, просьба. После can стоит глагол без to и без окончания -s. Вопрос и отрицание строятся без do.`,f:[`+ : I/he/she can swim.`,`− : can't (cannot) swim`,`? : Can you swim? Ответы: Yes, I can. / No, I can't.`],x:`Прошлое — could; будущее и перфектные формы — be able to. Отрицание cannot пишется слитно. Can I…? — просьба или разрешение, Could I…? — вежливее.`,e:`«She cans swim», «I can to swim», «Do you can swim?».`,w:`В русском «мочь» и «уметь» — обычные глаголы, они меняются по лицам и присоединяют инфинитив. Can — особый глагол: у него нет -s, нет to, а вопрос строится без do.`,c:`Can — умею/могу; may — более формальное разрешение; be able to — возможность в других временах (I will be able to help).`,ex:`I can swim. — Я умею плавать.;She can speak three languages. — Она говорит на трёх языках.;He can't drive. — Он не умеет водить.;Can you help me? — Ты можешь мне помочь?;Yes, I can. — Да, могу.;No, I can't. — Нет, не могу.;Can I sit here? — Можно здесь сесть?;We can't come tomorrow. — Мы не сможем прийти завтра.;They can read without a dictionary. — Они читают без словаря.;Can I have a coffee, please? — Можно мне кофе, пожалуйста?`,m:`can + V1 (без to, без -s). Вопрос: Can + подлежащее. Отрицание: can't.`},
+{id:'hg',t:`Have got`,lv:'A1',q:'Have got',r:`Have got — разговорная форма глагола have в значении «иметь»: вещи, семья, внешность, болезни. Значение то же, что у have, но вопросы и отрицания строятся без do — через сам have/has. Особенно часто используется в британском английском.`,f:[`+ : I/you/we/they have got · he/she/it has got (I've got, she's got)`,`− : haven't got · hasn't got`,`? : Have you got…? · Has she got…?`],x:`Только настоящее время: в прошлом используется had. Для действий (have breakfast, have a shower) нужен только have, not have got.`,e:`«Does she have got», «She have got a dog», «I have got breakfast».`,w:`Have got уже содержит вспомогательный have, который сам помогает строить вопрос и отрицание, поэтому do не нужен.`,c:`Have got и have значат одно и то же: «Have you got a pen?» (брит.) = «Do you have a pen?» (амер.).`,ex:`I've got a brother. — У меня есть брат.;She's got two sisters. — У неё две сестры.;We haven't got a car. — У нас нет машины.;Have you got a pen? — У тебя есть ручка?;Yes, I have. — Да, есть.;No, I haven't. — Нет.;Has he got a dog? — У него есть собака?;It's got a big garden. — У него большой сад.;They've got a new flat. — У них новая квартира.;I haven't got time. — У меня нет времени.`,m:`have got = have (иметь). Вопрос: Have/Has + подлежащее + got. Отрицание: haven't/hasn't got.`});
+QB.push(
+[`There is / are`,'c',`There ___ a café near here.`,[`is`,`are`,`it is`],0,`Единственное число → there is.`],
+[`There is / are`,'c',`There ___ three books on the table.`,[`are`,`is`,`have`],0,`Множественное число → there are.`],
+[`There is / are`,'f',`There ___ (not) any seats left. Напишите отрицание.`,[`aren't`,`are not`],0,`Множественное число + отрицание: there aren't any.`],
+[`There is / are`,'c',`___ there a bank near here?`,[`Is`,`Are`,`Does`],0,`В вопросе is выходит вперёд: Is there…? Do не нужен.`],
+[`Can / Can't`,'c',`She ___ speak three languages.`,[`can`,`cans`,`can to`],0,`После can — глагол без to; у can нет окончания -s.`],
+[`Can / Can't`,'f',`Исправьте ошибку: Do you can swim?`,[`Can you swim`],0,`Can — модальный глагол, вопрос строится без do: Can you swim?`],
+[`Can / Can't`,'c',`I ___ come tomorrow. I'm busy.`,[`can't`,`don't can`,`not can`],0,`Отрицание: can't + V1.`],
+[`Can / Can't`,'c',`— Can you help me? — Yes, I ___.`,[`can`,`do`,`am`],0,`Краткий ответ повторяет can: Yes, I can.`],
+[`Have got`,'c',`She ___ got two sisters.`,[`has`,`have`,`is`],0,`С she → has got.`],
+[`Have got`,'f',`I ___ (not) got a car. Напишите отрицание.`,[`haven't`,`have not`],0,`Отрицание: haven't got.`],
+[`Have got`,'c',`___ you got a pen?`,[`Have`,`Do`,`Are`],0,`Вопрос с have got: Have you got…? без do.`],
+[`Have got`,'f',`Исправьте ошибку: She have got a dog.`,[`She has got a dog`,`She's got a dog`],0,`С she нужно has got (she's got).`]);
+GR.push(
+{id:'poss',t:`Личные и притяжательные местоимения`,lv:'A1',q:'Местоимения',r:`Личные местоимения заменяют существительные. Как подлежащее: I, you, he, she, it, we, they. После глагола и предлога: me, you, him, her, it, us, them. Притяжательные стоят ПЕРЕД существительным: my, your, his, her, its, our, their. Если существительного нет, используются mine, yours, his, hers, ours, theirs.`,f:[`Подлежащее : I · you · he · she · it · we · they`,`Объект : me · you · him · her · it · us · them`,`Перед сущ. : my · your · his · her · its · our · their`,`Без сущ. : mine · yours · his · hers · ours · theirs`],x:`Its (притяжательное) пишется без апострофа, it's = it is. His/her зависят от владельца, а не от предмета: Anna and her brother. You значит и «ты», и «вы».`,e:`«I like she» вместо «I like her»; «The book is my» вместо «The book is mine»; «Me and my friend go…» (правильнее: My friend and I go…); путаница its / it's.`,w:`В русском есть «свой» (он любит свою жену), а в английском нужно указать владельца: his / her / their. Кроме того, падежные формы русских местоимений устроены иначе, поэтому I/me и he/him легко перепутать.`,c:`My book — притяжательное перед существительным. Mine — вместо него: This book is mine.`,ex:`I live in Amsterdam. — Я живу в Амстердаме.;She loves him. — Она любит его.;This is my bag. — Это моя сумка.;Your passport is here. — Ваш паспорт здесь.;He is with his friends. — Он со своими друзьями.;We like our hotel. — Нам нравится наш отель.;Their house is big. — Их дом большой.;The dog wants its food. — Собака хочет свою еду.;This seat is mine. — Это место моё.;Is this pen yours? — Это ручка твоя?`,m:`Перед существительным: my, your, his, her, its, our, their. Без существительного: mine, yours, hers, ours, theirs.`},
+{id:'pl',t:`Множественное число существительных`,lv:'A1',q:'Множественное число',r:`Обычно к существительному добавляют -s. После s, ss, sh, ch, x, o добавляют -es; после согласной + y меняют y на -ies; f/fe часто превращается в -ves. Часть слов образует множественное число нерегулярно, их нужно запомнить.`,f:[`Обычно : book → books`,`s, ss, sh, ch, x, o : bus → buses, box → boxes`,`согласная + y : city → cities (но day → days)`,`f / fe → ves : knife → knives, leaf → leaves`,`Особые : man → men, woman → women, child → children, foot → feet, tooth → teeth, person → people`],x:`Sheep и fish не меняются. People — всегда множественное число: People are friendly. Trousers, glasses, scissors — только во множественном числе. Money, information, advice — неисчисляемые, без -s.`,e:`«two childs», «peoples», «a lot of informations», «an advice».`,w:`В русском окончания зависят от рода и падежа, а в английском одно -s. Зато нерегулярные формы идут из древнего языка, и учить их приходится как отдельные слова.`,c:`Person — один человек, people — люди. Persons используют только в официальных текстах.`,ex:`I have two brothers. — У меня два брата.;We need three tickets. — Нам нужно три билета.;There are many buses here. — Здесь много автобусов.;She has two boxes. — У неё две коробки.;I visit big cities. — Я бываю в больших городах.;Cut it with two knives. — Разрежь двумя ножами.;The children are in the park. — Дети в парке.;These women are artists. — Эти женщины — художницы.;My feet are tired. — Мои ноги устали.;People are very kind here. — Люди здесь очень добрые.`,m:`+s; +es после s/sh/ch/x/o; y → ies; man → men, child → children, person → people.`},
+{id:'dem',t:`This / That / These / Those`,lv:'A1',q:'This / That',r:`This и these указывают на предметы рядом с говорящим, that и those — на предметы вдали. This и that — единственное число, these и those — множественное. Они могут стоять перед существительным или заменять его.`,f:[`this + ед. число (this book)`,`these + мн. число (these books)`,`that + ед. число (that house)`,`those + мн. число (those houses)`],x:`Так же различают время: this week (эта неделя), that day (тот день). По телефону представляются так: Hello, this is Anna. С that можно показывать на дальний предмет: Look at that!`,e:`«this books», «these book». Также «it» вместо «this»: на вопрос What is this? отвечают It is a book.`,w:`В русском «этот/тот» меняются по роду и падежу, а в английском — только по числу и расстоянию. Поэтому внимание уходит на род, а число забывается.`,c:`This — «вот это, здесь»; it — «это (уже известное)». What is this? — It is a book.`,ex:`This is my phone. — Это мой телефон.;That is a nice hotel. — Это красивый отель (там).;These are my keys. — Это мои ключи.;Those are expensive shoes. — Это дорогая обувь (там).;Is this seat free? — Это место свободно?;What is that? — Что это (вон там)?;I like these colours. — Мне нравятся эти цвета.;Look at those mountains! — Посмотри на те горы!;This is Anna speaking. — Это Анна (по телефону).;That was a great film. — Это был отличный фильм.`,m:`Близко: this (1) / these (много). Далеко: that (1) / those (много).`},
+{id:'cmp',t:`Степени сравнения прилагательных`,lv:'A2',q:'Степени сравнения',r:`Сравнительная степень сравнивает два предмета (bigger than), превосходная выделяет предмет среди многих (the biggest). Короткие прилагательные получают -er / -est, длинные образуют форму с more / most.`,f:[`1 слог : tall → taller → the tallest`,`на -e : nice → nicer → the nicest`,`согласная + y : happy → happier → the happiest`,`CVC (удвоение) : big → bigger → the biggest`,`2+ слога : interesting → more interesting → the most interesting`,`Исключения : good → better → the best; bad → worse → the worst; far → further → the furthest`],x:`Перед превосходной степенью нужен the. As … as выражает равенство: as tall as. Двухсложные на -y меняют y на -i (easy → easier).`,e:`«more better», «more tall», «the most biggest», «then» вместо «than».`,w:`В русском есть «более» и «самый», и мы легко добавляем их к уже изменённой форме. В английском степень выражается один раз: либо -er, либо more.`,c:`Comparative: bigger than. Superlative: the biggest. Равенство: as big as.`,ex:`My bag is bigger than yours. — Моя сумка больше твоей.;This hotel is cheaper than that one. — Этот отель дешевле того.;She is happier now. — Сейчас она счастливее.;It is the best film I know. — Это лучший фильм из тех, что я знаю.;Today is colder than yesterday. — Сегодня холоднее, чем вчера.;This is the most beautiful city. — Это самый красивый город.;He is not as tall as his brother. — Он не такой высокий, как брат.;Her English is better than mine. — Её английский лучше моего.;This is the worst day of my life. — Это худший день в моей жизни.;The train is faster than the bus. — Поезд быстрее автобуса.`,m:`Короткие: -er / the -est. Длинные: more / the most. Особые: good-better-best, bad-worse-worst.`},
+{id:'quant',t:`Some / Any / Much / Many / A lot of`,lv:'A2',q:'Исчисляемые',r:`Some используется в утверждениях, any — в вопросах и отрицаниях. Many сочетается с исчисляемыми существительными во множественном числе, much — с неисчисляемыми. A lot of подходит и к тем, и к другим, особенно в утверждениях.`,f:[`утверждение : I have some friends. / I have a lot of time.`,`отрицание : I don't have any money. / I don't have many friends / much time.`,`вопрос : Do you have any questions? / How many…? / How much…?`],x:`Some употребляется в вопросах-предложениях: Would you like some tea? Much в утверждениях звучит формально, обычно заменяется на a lot of. Few / little — «мало (недостаточно)», a few / a little — «немного (достаточно)».`,e:`«much people», «many money», «any» в утверждении.`,w:`В русском «много» одно для всего, а английский различает исчисляемое и неисчисляемое. Деньги, вода, информация, совет у них неисчисляемые, хотя мы привыкли их считать.`,c:`Few / little — «мало», проблема. A few / a little — «немного», это уже есть.`,ex:`I have some friends in London. — У меня есть друзья в Лондоне.;I don't have any money. — У меня нет денег.;Do you have any questions? — У вас есть вопросы?;How many books do you read? — Сколько книг ты читаешь?;How much time do we have? — Сколько у нас времени?;There aren't many people here. — Здесь мало людей.;I don't drink much coffee. — Я пью не много кофе.;Would you like some water? — Хотите воды?;She has a lot of ideas. — У неё много идей.;We have a little time. — У нас немного времени.`,m:`Утверждение — some. Вопрос и отрицание — any. Исчисляемые — many, неисчисляемые — much. A lot of — везде.`});
+QB.push(
+[`Местоимения`,'c',`This is my sister. ___ name is Anna.`,[`Her`,`She`,`Hers`],0,`Перед существительным нужно притяжательное местоимение: her name.`],
+[`Местоимения`,'c',`Look at Tom. I like ___.`,[`him`,`he`,`his`],0,`После глагола — объектная форма: him.`],
+[`Местоимения`,'c',`This book is not yours. It is ___.`,[`mine`,`my`,`me`],0,`Без существительного используется mine.`],
+[`Местоимения`,'c',`The dog wants ___ food.`,[`its`,`it's`,`his`],0,`Its — притяжательное, it's = it is.`],
+[`Местоимения`,'f',`Anna and Tom have a house. ___ house is big. (их)`,[`Their`],0,`Их — their.`],
+[`Множественное число`,'f',`one child — two ___`,[`children`],0,`Нерегулярное: child → children.`],
+[`Множественное число`,'c',`a bus — two ___`,[`buses`,`buss`,`bus`],0,`После s добавляется -es.`],
+[`Множественное число`,'c',`a city — two ___`,[`cities`,`citys`,`cityes`],0,`Согласная + y → -ies.`],
+[`Множественное число`,'c',`a knife — two ___`,[`knives`,`knifes`,`knive`],0,`f / fe → -ves: knives.`],
+[`Множественное число`,'c',`The ___ are friendly.`,[`people`,`peoples`,`persons`],0,`People уже множественное число, -s не нужно.`],
+[`This / That`,'c',`___ book here is mine.`,[`This`,`These`,`Those`],0,`Единственное число и близко — this.`],
+[`This / That`,'c',`___ are my keys. (рядом, много)`,[`These`,`This`,`That`],0,`Множественное число и близко — these.`],
+[`This / That`,'c',`Look at ___ mountains over there!`,[`those`,`these`,`this`],0,`Множественное число и далеко — those.`],
+[`This / That`,'c',`What is ___? (далеко, одно)`,[`that`,`those`,`these`],0,`Единственное число и далеко — that.`],
+[`This / That`,'f',`Исправьте ошибку: These book is new.`,[`This book is new`],0,`Book — единственное число, поэтому this book.`],
+[`Степени сравнения`,'c',`My bag is ___ than yours.`,[`bigger`,`more big`,`biggest`],0,`Короткое прилагательное с CVC: big → bigger.`],
+[`Степени сравнения`,'c',`This is the ___ film I know.`,[`best`,`most good`,`better`],0,`Good — исключение: the best.`],
+[`Степени сравнения`,'c',`She is ___ than her sister.`,[`happier`,`more happy`,`happyer`],0,`Согласная + y: y → ier: happier.`],
+[`Степени сравнения`,'f',`Исправьте ошибку: He is more tall than me.`,[`He is taller than me`],0,`Для короткого прилагательного: taller, без more.`],
+[`Степени сравнения`,'c',`This book is ___ interesting than that one.`,[`more`,`most`,`the more`],0,`Длинное прилагательное: more interesting than.`],
+[`Исчисляемые`,'c',`I don't have ___ time.`,[`much`,`many`,`few`],0,`Time неисчисляемое, в отрицании — much.`],
+[`Исчисляемые`,'c',`There aren't ___ chairs.`,[`many`,`much`,`a little`],0,`Chairs исчисляемое во мн. числе — many.`],
+[`Исчисляемые`,'c',`Would you like ___ tea?`,[`some`,`any`,`many`],0,`В предложении что-то взять — some.`],
+[`Исчисляемые`,'c',`Do you have ___ questions?`,[`any`,`some`,`much`],0,`В вопросе — any.`],
+[`Исчисляемые`,'f',`Исправьте ошибку: I have much friends.`,[`I have many friends`,`I have a lot of friends`],0,`Friends исчисляемое: many или a lot of.`]);
+QB.forEach(q=>{if(q[0].indexOf('Can /')===0)q[0]='Can'});GR.forEach(g=>{if(g.q.indexOf('Can /')===0)g.q='Can'});
+let gq='',gopen='',gfav=0;
+const gl=()=>{S.gf=S.gf||{};S.gn=S.gn||{};const L=GR.filter(g=>(!gfav||S.gf[g.id])&&(!gq||(g.t+g.r+g.ex).toLowerCase().includes(gq.toLowerCase())));
+ const sec=(h,b)=>`<h3 style="font-size:19px;margin:16px 0 4px">${h}</h3><div>${b}</div>`;
+ return L.map(g=>`<div class="card"><div class="row"><h3 class="gr" style="margin:0">${g.t}</h3><span class="chip on">${g.lv}</span><button class="x" onclick="gfv('${g.id}')">${S.gf[g.id]?'★':'☆'}</button><button class="btn s" onclick="gopen=gopen==='${g.id}'?'':'${g.id}';render()">${gopen===g.id?'Свернуть':'Открыть'}</button></div>
+ <p class="mut" style="margin:6px 0 0">${g.r.slice(0,110)}…</p>
+ ${gopen===g.id?sec('Объяснение',g.r)+sec('Формулы','<table>'+g.f.map(x=>`<tr><td>${esc(x)}</td></tr>`).join('')+'</table>')+sec('Исключения и нюансы',g.x)+sec('Типичные ошибки русскоговорящих',g.e)+sec('Почему так получается',g.w)+sec('Сравнение с похожим',g.c)+sec('10 примеров',g.ex.split(';').map(x=>`<div>${esc(x)}</div>`).join(''))+sec('Памятка',`<div class="folder bl" data-t="Повторить" style="margin-top:24px">${esc(g.m)}</div>`)+sec('Моя заметка',`<textarea rows="3" onchange="S.gn['${g.id}']=this.value;save();toast('Сохранено')">${esc(S.gn[g.id]||'')}</textarea>`)+`<div class="row" style="margin-top:14px"><button class="btn f" onclick="openQ('${g.q}','learn')">Тест по теме</button></div>`:''}</div>`).join('')||'<p class="mut">Ничего не найдено.</p>'};
+const gfv=id=>{S.gf[id]=S.gf[id]?0:1;save();render()};
+function grammar(){return `<h1><em>Грамматика</em></h1><p class="mut">Сейчас в базе ${GR.length} подробные темы A1; все времена — в разделе «Времена».</p><div class="row" style="margin-bottom:14px"><input class="gr" placeholder="Поиск по грамматике" value="${esc(gq)}" oninput="gq=this.value;document.getElementById('gl').innerHTML=gl()"><button class="chip ${gfav?'on':''}" onclick="gfav=gfav?0:1;render()">★ Избранное</button></div><div id="gl">${gl()}</div>`}
+IC.vocab='M12 3l9 5-9 5-9-5zM3 13l9 5 9-5';
+const NEWW=`eat|есть, кушать|iːt|verb|I eat breakfast at eight.|Я завтракаю в восемь.|eat-ate-eaten|A1|Глаголы
+drink|пить|drɪŋk|verb|She drinks tea every day.|Она пьёт чай каждый день.|drink-drank-drunk|A1|Глаголы
+come|приходить, приезжать|kʌm|verb|Come here, please.|Подойди сюда, пожалуйста.|come-came-come|A1|Глаголы
+give|давать|ɡɪv|verb|Give me your phone.|Дай мне свой телефон.|give-gave-given|A1|Глаголы
+know|знать|nəʊ|verb|I know this word.|Я знаю это слово.|know-knew-known|A1|Глаголы
+think|думать|θɪŋk|verb|I think it's a good idea.|Я думаю, это хорошая идея.|think-thought-thought|A1|Глаголы
+want|хотеть|wɒnt|verb|I want a coffee.|Я хочу кофе.|want (regular)|A1|Глаголы
+like|любить, нравиться|laɪk|verb|We like old films.|Мы любим старые фильмы.|like (regular)|A1|Глаголы
+need|нуждаться|niːd|verb|I need your help.|Мне нужна твоя помощь.|need (regular)|A1|Глаголы
+work|работать|wɜːk|verb|He works in a bank.|Он работает в банке.|work (regular)|A1|Глаголы
+live|жить|lɪv|verb|They live in Berlin.|Они живут в Берлине.|live (regular)|A1|Глаголы
+play|играть|pleɪ|verb|Children play in the park.|Дети играют в парке.|play (regular)|A1|Глаголы
+ask|спрашивать|ɑːsk|verb|Ask the teacher.|Спроси учителя.|ask (regular)|A1|Глаголы
+help|помогать|help|verb|Can you help me?|Можешь мне помочь?|help (regular)|A1|Глаголы
+wait|ждать|weɪt|verb|Wait a minute.|Подожди минуту.|wait (regular)|A1|Глаголы
+open|открывать|ˈəʊpən|verb|Open the door, please.|Открой дверь, пожалуйста.|open (regular)|A1|Глаголы
+start|начинать(ся)|stɑːt|verb|The lesson starts at ten.|Урок начинается в десять.|start (regular)|A1|Глаголы
+finish|заканчивать|ˈfɪnɪʃ|verb|I finish work at six.|Я заканчиваю работу в шесть.|finish (regular)|A1|Глаголы
+meet|встречать(ся)|miːt|verb|Let's meet at the station.|Давай встретимся на вокзале.|meet-met-met|A1|Глаголы
+call|звонить; звать|kɔːl|verb|I'll call you tonight.|Я позвоню тебе вечером.|call (regular)|A1|Глаголы
+send|отправлять|send|verb|Send me a message.|Отправь мне сообщение.|send-sent-sent|A1|Глаголы
+find|находить|faɪnd|verb|I can't find my keys.|Я не могу найти ключи.|find-found-found|A1|Глаголы
+tell|рассказывать, сообщать|tel|verb|Tell me the truth.|Скажи мне правду.|tell-told-told|A1|Глаголы
+say|говорить, сказать|seɪ|verb|What did she say?|Что она сказала?|say-said-said|A1|Глаголы
+sit|сидеть|sɪt|verb|Please sit down.|Пожалуйста, садитесь.|sit-sat-sat|A1|Глаголы
+walk|ходить пешком|wɔːk|verb|We walk to work.|Мы ходим на работу пешком.|walk (regular)|A1|Глаголы
+run|бегать|rʌn|verb|He runs every morning.|Он бегает каждое утро.|run-ran-run|A1|Глаголы
+sleep|спать|sliːp|verb|I sleep eight hours.|Я сплю восемь часов.|sleep-slept-slept|A1|Глаголы
+watch|смотреть|wɒtʃ|verb|I watch a film on Fridays.|Я смотрю фильм по пятницам.|watch (regular)|A1|Глаголы
+listen|слушать|ˈlɪsn|verb|Listen to this song.|Послушай эту песню.|listen (regular)|A1|Глаголы
+water|вода|ˈwɔːtə|noun|Can I have some water?|Можно мне воды?||A1|Повседневное
+food|еда|fuːd|noun|The food is delicious.|Еда очень вкусная.||A1|Повседневное
+friend|друг, подруга|frend|noun|She is my best friend.|Она моя лучшая подруга.||A1|Повседневное
+family|семья|ˈfæməli|noun|I have a big family.|У меня большая семья.||A1|Повседневное
+house|дом|haʊs|noun|Their house is old.|Их дом старый.||A1|Повседневное
+city|город|ˈsɪti|noun|It's a beautiful city.|Это красивый город.||A1|Повседневное
+morning|утро|ˈmɔːnɪŋ|noun|Good morning!|Доброе утро!||A1|Повседневное
+hotel|отель|həʊˈtel|noun|The hotel is near the beach.|Отель рядом с пляжем.||A1|Путешествия
+restaurant|ресторан|ˈrestrɒnt|noun|Let's go to a restaurant.|Пойдём в ресторан.||A1|Путешествия
+airport|аэропорт|ˈeəpɔːt|noun|The airport is far.|Аэропорт далеко.||A1|Путешествия`;
+const TOPW={ticket:'Путешествия',luggage:'Путешествия',journey:'Путешествия',passport:'Путешествия',customer:'Работа и бизнес',brand:'Работа и бизнес',market:'Работа и бизнес',meeting:'Работа и бизнес',deadline:'Работа и бизнес',colour:'Творчество',style:'Творчество',stage:'Творчество',creative:'Творчество'};
+const A2W=['deadline','customer','brand','market','meeting','creative','nervous','journey','luggage','passport','look forward to','design','already'];
+const lvOf=w=>w.lv||(A2W.includes(w.en)?'A2':'A1');
+const tpOf=w=>w.topic||TOPW[w.en]||(w.pos==='verb'||w.pos==='phrasal'?'Глаголы':'Повседневное');
+function migrate(){const have=new Set(S.words.map(w=>w.en));let n=0;NEWW.split('\n').forEach(l=>{const p=l.split('|');if(have.has(p[0]))return;S.words.push({id:S.nid++,en:p[0],ru:p[1],ipa:p[2],pos:p[3],ex:p[4],exru:p[5],forms:p[6]||'',lv:p[7],topic:p[8],fav:0,seen:0,ef:2.5,iv:0,reps:0,due:'',first:''});n++});if(n)save()}
+migrate();
+const LT={A1:800,A2:1500,B1:3000,B2:5000,C1:8000,C2:12000};
+let vl='A1',vt='';
+function mk(id,on){const w=S.words.find(x=>x.id===id);if(on){w.seen=1;w.iv=30;w.reps=3;w.due=addD(today(),30);w.first='manual'}else{w.seen=0;w.iv=0;w.reps=0;w.due='';w.first=''}save();render()}
+function vocab(){migrate();const L=S.words.filter(w=>lvOf(w)===vl),tps=[...new Set(L.map(tpOf))],known=L.filter(w=>w.iv>=21).length,lrn=L.filter(w=>w.seen&&w.iv<21).length,rest=L.length-known-lrn,due=L.filter(w=>w.seen&&w.due<=today()).length,shown=L.filter(w=>!vt||tpOf(w)===vt);
+ return `<h1>Лексика <em>по уровням</em></h1><p class="mut">Показано реальное число слов в базе, а не целевые ориентиры CEFR. Слова из программы подаются в карточки по ${S.npd} в день.</p>
+ <div class="card" style="overflow-x:auto"><table style="min-width:420px"><tr><td><b>Уровень</b></td><td><b>Ориентир</b></td><td><b>В базе</b></td><td><b>Выучено</b></td></tr>${Object.keys(LT).map(k=>{const a=S.words.filter(w=>lvOf(w)===k);return `<tr style="${k===vl?'background:var(--h1)':''}"><td><a href="#" onclick="vl='${k}';vt='';render();return false"><b>${k}</b></a></td><td>${LT[k]}</td><td>${a.length}</td><td>${a.filter(w=>w.iv>=21).length}</td></tr>`}).join('')}</table></div>
+ <div class="notes" style="margin:0 0 18px">${[[known,'знаю'],[lrn,'изучаю'],[rest,'осталось'],[due,'повторить']].map(s=>`<div class="note" style="transform:none;background:var(--beige)"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <div class="card"><div class="row"><h3 class="gr" style="margin:0">Освоение ${vl}: ${L.length?Math.round(known/L.length*100):0}%</h3></div><div class="bar" style="margin:8px 0 14px"><div style="width:${L.length?known/L.length*100:0}%"></div></div>${tps.map(t=>{const a=L.filter(w=>tpOf(w)===t),k=a.filter(w=>w.iv>=21).length;return `<div class="row" style="margin:6px 0"><button class="chip ${vt===t?'on':''}" onclick="vt=vt==='${t}'?'':'${t}';render()">${t}</button><div class="bar gr"><div style="width:${k/a.length*100}%"></div></div><span class="mut">${k}/${a.length}</span></div>`}).join('')}</div>
+ ${shown.map(w=>`<div class="card" style="padding:12px 18px;margin-bottom:8px"><div class="row"><b>${esc(w.en)}</b><span class="mut">/${esc(w.ipa)}/</span><span class="gr">${esc(w.ru)}</span><span class="chip">${status(w)}</span><button class="x" onclick="say('${esc(w.en).replace(/'/g,'')}')">🔊</button>${w.first==='manual'?`<button class="btn s" onclick="mk(${w.id},0)">Сбросить</button>`:w.iv>=21?'':`<button class="btn s" onclick="mk(${w.id},1)">Уже знаю</button>`}</div></div>`).join('')||'<p class="mut">На этом уровне пока нет слов.</p>'}<p class="mut">«Уже знаю» убирает слово из новых и вернёт его на проверку через 30 дней.</p>`}
+const VIEWS={home,today:today_,goals,words,vocab,cards,tenses,grammar,tests,map:map_,errs,settings};
+function render(){const th=S.theme;document.documentElement.dataset.t=th==='auto'?'':th;
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${V===n[0]?'on':''}" onclick="go('${n[0]}')"><svg viewBox="0 0 24 24"><path d="${IC[n[0]]}"/></svg>${n[1]}</button>`).join('');
+ $('#m').innerHTML=VIEWS[V]();$('#dt').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});save()}
+render();
+</script></body></html>
